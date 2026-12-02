@@ -1534,6 +1534,14 @@ body.privacy #livePriceVal, body.privacy #holdSub .amt { filter:blur(7px); user-
       <button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV 저장</button>
     </div>
   </section>
+
+  <section class="ctl-group">
+    <div class="ctl-title">나만의 저축 만들기</div>
+    <div class="ctl-desc">지금 들어 있는 예시 기록을 모두 지우고 빈 상태에서 내 기록을 쌓기 시작합니다. 데이터는 이 기기의 브라우저에만 저장됩니다.</div>
+    <div class="ctl-btns">
+      <button class="btn btn-ghost btn-sm" onclick="openResetModal()">나만의 저축 만들기 (기존 데이터 초기화)</button>
+    </div>
+  </section>
 </div>
 
 <!-- EDIT SECTION -->
@@ -1638,6 +1646,18 @@ body.privacy #livePriceVal, body.privacy #holdSub .amt { filter:blur(7px); user-
     <div class="del-modal-actions">
       <button class="btn btn-ghost btn-sm" onclick="closeDelModal()">취소</button>
       <button class="btn btn-sm btn-danger" onclick="confirmDelete()">삭제</button>
+    </div>
+  </div>
+</div>
+
+<div id="resetModalBg" class="del-modal-bg">
+  <div class="del-modal">
+    <div class="del-modal-title">나만의 저축을 만들까요?</div>
+    <div class="del-modal-desc">현재 기록 <strong id="resetCount" style="color:var(--ink)">0</strong>건과 목표 BTC, 배지 내역이 지워지고 빈 상태에서 시작합니다.<br><span style="font-size:12px;margin-top:6px;display:block">지금 데이터를 남기려면 먼저 JSON 저장으로 백업하세요. 초기화 직후에는 "실행 취소"로 되돌릴 수 있습니다.</span></div>
+    <div class="del-modal-actions" style="flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="exportBackup()">JSON 저장</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeResetModal()">취소</button>
+      <button class="btn btn-sm btn-danger" onclick="confirmReset()">초기화하고 시작</button>
     </div>
   </div>
 </div>
@@ -1772,7 +1792,7 @@ function showStatus(msg, isGood=true) {
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && Array.isArray(saved.rows) && saved.rows.length) {
+    if (saved && Array.isArray(saved.rows) && (saved.rows.length || localStorage.getItem('btc_user_started') === '1')) {
       rows = saved.rows.filter(r => {
         if (!r || !r.date) return false;
         const t = new Date(String(r.date)+'T00:00:00').getTime();
@@ -2352,8 +2372,8 @@ function exportBackup(silent) {
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;
-  // 자동 백업은 같은 파일명으로 덮어써서 다운로드 폴더가 어지러워지지 않게 함
-  a.download = silent ? 'bitcoin-saving-autobackup.json' : 'bitcoin-saving-records.json';
+  // 파일명: bitcoin-saving-backup-YYYYMMDD.json (같은 날 반복 저장 시 브라우저가 (1), (2)를 붙임)
+  const _n=new Date(); a.download = `bitcoin-saving-backup-${_n.getFullYear()}${String(_n.getMonth()+1).padStart(2,'0')}${String(_n.getDate()).padStart(2,'0')}.json`;
   document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(url);a.remove();const now=new Date();const ts=formatLiveTime(now);localStorage.setItem('btc_dashboard_last_backup',ts);try{checkBackupBanner();}catch(_e){}const lbl=document.getElementById('backupTimeLabel');if(lbl)lbl.textContent='마지막 JSON 저장: '+ts;},800);
   if (!silent) showStatus('JSON 파일 다운로드를 시작했습니다.');
@@ -2647,8 +2667,7 @@ function saveGoal() {
 
 function updateGoalStats() {
   const computed = getComputedRows();
-  if (!computed.length) return;
-  const last = computed[computed.length - 1];
+  const last = computed.length ? computed[computed.length - 1] : { cumulativeQuantity: 0, cumulativeAmount: 0 };
   const totalBTC = Number(last.cumulativeQuantity || 0);
   const totalAmt = Number(last.cumulativeAmount || 0);
   const avg = totalBTC > 0 ? totalAmt / totalBTC : 0;
@@ -2722,7 +2741,8 @@ function setChartRange(years) {
 /* ===================== YEAR SUMMARY ===================== */
 function renderInsights(c) {
   const st=document.getElementById('insightStats'), rl=document.getElementById('recentList');
-  if(!st||!rl||!c.length) return;
+  if(!st||!rl) return;
+  if(!c.length){ st.innerHTML=''; rl.innerHTML='<div class="ctl-desc" style="padding:12px 0">아직 기록이 없습니다. 아래 "+ 매수 추가"로 첫 기록을 남겨 보세요.</div>'; return; }
   const prices=c.map(r=>r.btcPrice), min=c.reduce((a,b)=>b.btcPrice<a.btcPrice?b:a), max=c.reduce((a,b)=>b.btcPrice>a.btcPrice?b:a);
   const last=c.at(-1), l4=c.slice(-4), avg4=l4.reduce((a,r)=>a+r.btcPrice,0)/l4.length;
   const days=Math.round((parseYmd(last.date)-parseYmd(c[0].date))/86400000), yrs=(days/365.25).toFixed(1);
@@ -2933,7 +2953,8 @@ applyPrivacy(_lsGet('btc_privacy') === '1', false);
 /* ===================== 보유량 추이 · 목표 경로 ===================== */
 function renderHoldChart(c) {
   const svg = document.getElementById('holdChart'), sub = document.getElementById('holdSub');
-  if (!svg || !c.length) return;
+  if (!svg) return;
+  if (!c.length) { svg.innerHTML = ''; if (sub) sub.textContent = '기록을 추가하면 보유량 추이가 표시됩니다.'; return; }
   const goal = Number(_lsGet(STORAGE_KEY + '_goal') || 0);
   const W = 640, H = 300, L = 54, R = 30, T = 26, B = 32, iw = W - L - R, ih = H - T - B;
   const t0 = parseYmd(c[0].date).getTime(), tL = parseYmd(c.at(-1).date).getTime();
@@ -2995,7 +3016,8 @@ function setMonthRange(n) {
 }
 function renderMonthChart(c) {
   const svg = document.getElementById('monthChart'), sub = document.getElementById('monthSub');
-  if (!svg || !c.length) return;
+  if (!svg) return;
+  if (!c.length) { svg.innerHTML = ''; if (sub) sub.textContent = '기록을 추가하면 월별 평균 매수가가 표시됩니다.'; return; }
   const m = {};
   c.forEach(r => { const k = r.date.slice(0, 7); const o = m[k] || (m[k] = { amt: 0, qty: 0, n: 0 }); o.amt += r.amount; o.qty += r.quantity; o.n++; });
   let keys = Object.keys(m).sort(); if (_monthRange > 0) keys = keys.slice(-_monthRange);
@@ -3110,7 +3132,8 @@ function medalSVG(tier, group, earned) {
 
 const TITLES = [[0,'새내기 적립러'],[2,'꾸준한 걸음'],[5,'베테랑 코이너'],[9,'산악 대장'],[13,'전설의 적립가'],[18,'명예의 전당']];
 function renderAchievements(c) {
-  const body = document.getElementById('achvBody'); if (!body || !c.length) return;
+  const body = document.getElementById('achvBody'); if (!body) return;
+  if (!c.length) { body.innerHTML = '<div class="ctl-desc">첫 기록을 남기면 배지 도전이 시작됩니다.</div>'; const t0 = document.getElementById('achvTeaser'); if (t0) t0.innerHTML = '<div><div class="t-main">업적 · 배지</div><div class="t-sub">첫 기록을 남기면 시작됩니다</div></div><div class="t-go">보기</div>'; return; }
   const st = calcStreaks(c), badges = computeBadges(c, st), n = c.length;
   const got = badges.filter(b => b.earned), total = badges.length;
   const title = TITLES.filter(t => got.length >= t[0]).at(-1)[1];
@@ -3147,6 +3170,19 @@ function showBadgeModal(list) {
   document.getElementById('badgeModalBg').classList.add('open');
 }
 function closeBadgeModal() { document.getElementById('badgeModalBg').classList.remove('open'); }
+
+/* ===================== 나만의 저축 만들기 ===================== */
+function openResetModal() { document.getElementById('resetCount').textContent = rows.length; document.getElementById('resetModalBg').classList.add('open'); }
+function closeResetModal() { document.getElementById('resetModalBg').classList.remove('open'); }
+function confirmReset() {
+  pushUndo('기존 데이터를 초기화했습니다.');
+  rows = []; _editBuffer = {}; _currentPage = 1; _recFilter = 'all';
+  _lsSet('btc_user_started', '1'); _lsSet('btc_badges_seen', 'null');
+  try { localStorage.removeItem(STORAGE_KEY + '_goal'); localStorage.removeItem('btc_dashboard_last_backup'); } catch (e) {}
+  const g = document.getElementById('goalInput'); if (g) g.value = '';
+  closeResetModal(); render(); setTab && setTab('home');
+  showStatus('빈 상태로 시작합니다. 첫 기록을 추가해 보세요.');
+}
 </script>
 </body>
 </html>
