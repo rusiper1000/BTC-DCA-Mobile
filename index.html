@@ -2,32 +2,58 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0e1117" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="BTC 저축" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<script>try{var t=localStorage.getItem("btc_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
 <title>비트코인 저축 대시보드</title>
 <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg: #0e1117;
-  --bg2: #141820;
-  --card: #1a2030;
-  --card2: #1e2535;
-  --border: rgba(255,255,255,0.07);
-  --border2: rgba(255,255,255,0.12);
-  --ink: #f0f4ff;
-  --muted: #8892a4;
-  --muted2: #5d6880;
-  --accent: #f7931a;
-  --accent-glow: rgba(247,147,26,0.15);
-  --accent2: #3b82f6;
-  --accent2-glow: rgba(59,130,246,0.15);
-  --good: #22c55e;
-  --bad: #ef4444;
-  --good-bg: rgba(34,197,94,0.1);
-  --bad-bg: rgba(239,68,68,0.1);
-  --radius: 16px;
-  --radius-lg: 24px;
-  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  color-scheme: light dark;
+  --bg:#f5f5f7; --bg2:#ffffff; --card:#ffffff; --card2:#f5f5f7;
+  --border:rgba(0,0,0,.08); --border2:rgba(0,0,0,.14);
+  --ink:#1d1d1f; --muted:#6e6e73; --muted2:#86868b;
+  --accent:#0071e3; --accent-glow:rgba(0,113,227,.18);
+  --accent2:#0071e3; --accent2-glow:rgba(0,113,227,.12);
+  --btc:#ff9500;
+  --good:#248a3d; --bad:#d70015; --good-bg:rgba(36,138,61,.10); --bad-bg:rgba(215,0,21,.08);
+  --nav-bg:rgba(245,245,247,.82);
+  --radius:18px; --radius-lg:28px; --shadow:0 8px 30px rgba(0,0,0,.12);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#000000; --bg2:#0a0a0a; --card:#1c1c1e; --card2:#2c2c2e;
+    --border:rgba(255,255,255,.10); --border2:rgba(255,255,255,.18);
+    --ink:#f5f5f7; --muted:#a1a1a6; --muted2:#86868b;
+    --accent:#2997ff; --accent-glow:rgba(41,151,255,.25);
+    --accent2:#2997ff; --accent2-glow:rgba(41,151,255,.18);
+    --btc:#ff9f0a;
+    --good:#30d158; --bad:#ff453a; --good-bg:rgba(48,209,88,.14); --bad-bg:rgba(255,69,58,.14);
+    --nav-bg:rgba(0,0,0,.78);
+    --shadow:0 8px 30px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+    --bg:#000000; --bg2:#0a0a0a; --card:#1c1c1e; --card2:#2c2c2e;
+    --border:rgba(255,255,255,.10); --border2:rgba(255,255,255,.18);
+    --ink:#f5f5f7; --muted:#a1a1a6; --muted2:#86868b;
+    --accent:#2997ff; --accent-glow:rgba(41,151,255,.25);
+    --accent2:#2997ff; --accent2-glow:rgba(41,151,255,.18);
+    --btc:#ff9f0a;
+    --good:#30d158; --bad:#ff453a; --good-bg:rgba(48,209,88,.14); --bad-bg:rgba(255,69,58,.14);
+    --nav-bg:rgba(0,0,0,.78);
+    --shadow:0 8px 30px rgba(0,0,0,.6);
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
 body {
@@ -70,7 +96,7 @@ body::after {
 .topbar-left { display:flex; align-items:center; gap:12px; }
 .logo-icon {
   width:40px; height:40px; border-radius:12px;
-  background:linear-gradient(135deg, #f7931a, #e67e00);
+  background:linear-gradient(135deg, #ff9500, #e67e00);
   display:flex; align-items:center; justify-content:center;
   font-size:20px; box-shadow:0 4px 12px rgba(247,147,26,0.3);
 }
@@ -132,6 +158,7 @@ body::after {
 .content-grid {
   display:grid;
   grid-template-columns:1.7fr 1fr;
+  align-items:start;
   gap:16px;
   margin-bottom:16px;
 }
@@ -315,7 +342,7 @@ body::after {
 table { width:100%; border-collapse:collapse; min-width:1000px; }
 thead th {
   position:sticky; top:0; z-index:2;
-  background:#141820; border-bottom:1px solid var(--border2);
+  background:var(--card); border-bottom:1px solid var(--border2);
   color:var(--muted); font-size:11px; font-weight:800;
   text-transform:uppercase; letter-spacing:0.06em;
   padding:12px 12px; text-align:left; white-space:nowrap;
@@ -437,7 +464,7 @@ tbody td.center { text-align:center; }
 .modal-warn {
   padding:10px 14px; border-radius:10px;
   background:rgba(247,147,26,0.08); border:1px solid rgba(247,147,26,0.2);
-  color:#f7931a; font-size:12px; line-height:1.5;
+  color:#ff9500; font-size:12px; line-height:1.5;
 }
 
 /* ===== GOAL PANEL ===== */
@@ -511,6 +538,84 @@ tbody td.center { text-align:center; }
 }
 @media(max-width:1100px){ .goal-panel { grid-template-columns:1fr 1fr; } }
 @media(max-width:680px) { .goal-panel { grid-template-columns:1fr; } }
+
+/* ===== AUTO BACKUP TOGGLE ===== */
+.autobk-toggle {
+  display:flex; align-items:center; gap:8px;
+  font-size:12px; color:var(--muted); user-select:none;
+}
+.autobk-switch {
+  position:relative; width:34px; height:19px;
+  background:var(--card2); border:1px solid var(--border2);
+  border-radius:999px; cursor:pointer; transition:background .2s;
+  flex-shrink:0;
+}
+.autobk-switch.on { background:var(--accent); border-color:var(--accent); }
+.autobk-switch::after {
+  content:""; position:absolute; top:1px; left:1px;
+  width:15px; height:15px; border-radius:50%;
+  background:#fff; transition:transform .2s;
+}
+.autobk-switch.on::after { transform:translateX(15px); }
+.autobk-label strong { color:var(--ink); }
+
+/* ===== ADD ROW MODAL ===== */
+.add-modal-bg {
+  display:none; position:fixed; inset:0; z-index:3000;
+  background:rgba(0,0,0,.7); backdrop-filter:blur(5px);
+  align-items:center; justify-content:center; padding:16px;
+}
+.add-modal-bg.open { display:flex; }
+.add-modal {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-lg); padding:28px;
+  width:min(460px,100%); box-shadow:0 24px 64px rgba(0,0,0,.6);
+}
+.add-modal-title {
+  font-size:17px; font-weight:900; color:var(--ink);
+  margin-bottom:20px; display:flex; align-items:center; gap:10px;
+}
+.add-modal-title .dot { width:8px; height:8px; border-radius:99px; background:var(--accent); display:inline-block; }
+.add-modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.add-modal-field { display:flex; flex-direction:column; gap:6px; }
+.add-modal-field.full { grid-column:1/-1; }
+.add-modal-label { font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.add-modal-input {
+  padding:11px 14px; border-radius:10px;
+  border:1px solid var(--border2); background:var(--card2);
+  color:var(--ink); font-size:15px; font-weight:700;
+  outline:none; transition:border-color .2s;
+  width:100%; box-sizing:border-box; color-scheme:dark;
+}
+.add-modal-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+.add-modal-hint { font-size:11px; color:var(--muted2); margin-top:3px; }
+.add-modal-preview {
+  padding:12px 14px; border-radius:10px;
+  background:rgba(247,147,26,.06); border:1px solid rgba(247,147,26,.15);
+  font-size:12px; color:var(--muted); line-height:1.9; margin-bottom:16px;
+}
+.add-modal-preview strong { color:var(--ink); font-size:13px; }
+.add-modal-preview .preview-row { display:flex; justify-content:space-between; }
+.add-modal-actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+.add-modal-err { font-size:12px; color:#ef4444; margin-bottom:10px; min-height:16px; }
+@media(max-width:480px) {
+  .add-modal { padding:20px; }
+  .add-modal-grid { grid-template-columns:1fr; }
+  .add-modal-actions .btn { flex:1; text-align:center; }
+}
+
+/* ===== EDIT BUFFER ===== */
+.td-input.dirty { border-color:var(--accent) !important; background:rgba(247,147,26,.07) !important; }
+.save-edits-bar {
+  display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  padding:10px 14px; margin-bottom:10px;
+  background:rgba(247,147,26,.08); border:1px solid rgba(247,147,26,.25);
+  border-radius:12px;
+}
+.save-edits-bar.visible { display:flex; }
+.save-edits-msg { font-size:13px; color:var(--accent); font-weight:700; }
+.save-edits-msg span { font-size:12px; color:var(--muted); font-weight:400; margin-left:6px; }
+.save-edits-actions { display:flex; gap:8px; }
 
 /* ===== CHART FILTER ===== */
 .chart-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
@@ -648,16 +753,232 @@ tbody td.center { text-align:center; }
 .hidden { display:none !important; }
 
 /* ===== THUMB ONLY MODE ===== */
-body.thumb-only .topbar,
-body.thumb-only .kpi-grid,
-body.thumb-only .goal-panel,
-body.thumb-only .content-grid .chart-col,
-body.thumb-only .edit-section,
-body.thumb-only .controls-bar,
-body.thumb-only .page-footer,
-body.thumb-only .fab { display:none !important; }
-body.thumb-only .content-grid { grid-template-columns:1fr; }
-body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
+
+
+/* ===================== APPLE-STYLE THEME ===================== */
+body { font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); letter-spacing:-0.011em; -webkit-font-smoothing:antialiased; }
+body::before, body::after { display:none !important; }
+.wrap { max-width:1180px; }
+
+/* 상단바: 반투명 고정 */
+.topbar { position:sticky; top:0; z-index:40; background:var(--nav-bg); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border:none; border-bottom:1px solid var(--border); border-radius:0; box-shadow:none; margin:0 -20px 28px; padding:12px 20px; }
+.logo-icon { background:none !important; box-shadow:none !important; color:var(--btc); font-size:24px; width:auto; height:auto; }
+.logo-text { font-size:17px; font-weight:600; letter-spacing:-0.02em; }
+.logo-text span { color:var(--muted); font-weight:500; }
+.live-btn { background:var(--card2); color:var(--accent); border:none; border-radius:980px; font-weight:600; }
+.live-btn:hover { background:var(--card2); filter:brightness(.96); transform:none; }
+.live-price-val { font-weight:600; }
+
+/* 카드: 테두리·그림자 없이 큰 곡률 */
+.card, .goal-box { background:var(--card); border:none; border-radius:var(--radius-lg); box-shadow:none; }
+.card { padding:32px; }
+.card:hover, .goal-box:hover, .kpi-card:hover { transform:none; border-color:transparent; }
+.card-title { font-size:24px; font-weight:600; letter-spacing:-0.025em; margin-bottom:20px; }
+.card-title .dot { display:none; }
+.card-title.sm, .year-summary-title { font-size:17px; font-weight:600; }
+
+/* KPI: 얇은 선으로 나뉜 하나의 큰 패널 */
+.kpi-grid { gap:1px; background:var(--border); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:16px; }
+.kpi-card { background:var(--card); border:none; border-radius:0; padding:30px 28px; }
+.kpi-card::before, .goal-box::before { display:none !important; }
+.kpi-icon { display:none; }
+.kpi-label { font-size:14px; font-weight:500; color:var(--muted); text-transform:none; letter-spacing:-0.01em; margin-bottom:10px; }
+.kpi-val { font-size:38px; font-weight:600; letter-spacing:-0.035em; line-height:1.05; }
+.kpi-sub { font-size:13px; color:var(--muted); margin-top:8px; }
+.kpi-card.bad .kpi-val { color:var(--bad); }
+
+/* 목표 패널 */
+.goal-panel { gap:16px; }
+.goal-box { padding:28px; }
+.goal-label { font-size:14px; font-weight:500; color:var(--muted); text-transform:none; letter-spacing:-0.01em; }
+.goal-value, .goal-pct { font-size:38px; font-weight:600; letter-spacing:-0.035em; }
+.goal-bar-track { height:6px; background:var(--card2); border-radius:99px; }
+.goal-bar-fill { background:var(--btc) !important; border-radius:99px; box-shadow:none; }
+.goal-hint, .goal-sub, .goal-remain { color:var(--muted); }
+.forecast-chip { background:var(--card2) !important; color:var(--ink) !important; border:none !important; }
+
+/* 버튼: 알약형 */
+.btn, .btn-sm, .goal-save-btn, .file-input-label { border-radius:980px; font-weight:500; letter-spacing:-0.01em; }
+.btn-primary, .goal-save-btn { background:var(--accent); color:#fff; border:none; }
+.btn-primary:hover, .goal-save-btn:hover { background:var(--accent); filter:brightness(1.08); transform:none; }
+.btn-ghost, .file-input-label { background:var(--card2); color:var(--ink); border:none; }
+.btn-ghost:hover, .file-input-label:hover { background:var(--card2); filter:brightness(.95); color:var(--ink); border:none; }
+.btn-warn { background:var(--bad-bg); color:var(--bad); border:none; }
+.btn-excel, .file-label-excel { background:var(--good-bg); color:var(--good); border:none; }
+.btn-danger { background:var(--bad); color:#fff; border:none; }
+.fab-main { background:var(--ink); color:var(--bg); box-shadow:var(--shadow); border-radius:980px; }
+
+/* 입력 */
+.search-input, .td-input, .goal-input, .add-modal-input, input[type=text], input[type=number], input[type=date] {
+  background:var(--card2); border:1px solid transparent; border-radius:12px; color:var(--ink); }
+.search-input:focus, .td-input:focus, .goal-input:focus, .add-modal-input:focus { border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-glow); outline:none; }
+.td-input.date-input { color-scheme:inherit; }
+.td-input.dirty { border-color:var(--accent) !important; background:var(--accent-glow) !important; }
+.search-input::placeholder, .goal-input::placeholder { color:var(--muted2); }
+
+/* 차트 보조: 구간 선택은 세그먼트 */
+.chart-filter { background:var(--card2); padding:3px; border-radius:980px; gap:2px; }
+.cf-btn { border:none; border-radius:980px; padding:5px 13px; font-weight:500; color:var(--muted); background:transparent; }
+.cf-btn.active { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.15); border:none; font-weight:600; }
+#chart { color:var(--ink); }
+.legend { color:var(--muted); font-size:13px; }
+.legend-dot { width:8px; height:8px; }
+
+/* 표 */
+thead th { background:var(--card); color:var(--muted); font-size:12px; font-weight:500; text-transform:none; letter-spacing:0; border-bottom:1px solid var(--border2); }
+tbody tr { border-bottom:1px solid var(--border); }
+tbody tr:hover { background:var(--card2); }
+.table-container { border:none; border-radius:var(--radius); background:transparent; }
+
+/* 요약·연도별·인사이트 */
+.summary-row, .year-row, .ins { background:var(--card2); border:none; border-radius:14px; }
+.recent-row { background:transparent; border-radius:0; border-bottom:1px solid var(--border); padding:12px 4px; }
+.recent-row:last-child { border-bottom:none; }
+.recent-title { font-size:17px; font-weight:600; }
+.ins-v { font-size:20px; font-weight:600; letter-spacing:-0.02em; }
+.ins-l { font-size:13px; font-weight:500; }
+
+/* 상태·안내·설치 카드 */
+.status-msg { border-radius:14px; }
+.install-card { background:var(--card); border:none; border-radius:var(--radius-lg); }
+.save-edits-bar { background:var(--card2); border:none; border-radius:16px; }
+.save-edits-msg { color:var(--ink); }
+.autobk-switch { background:var(--card2); border:none; width:46px; height:28px; border-radius:99px; }
+.autobk-switch::after { width:24px; height:24px; top:2px; left:2px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+.autobk-switch.on { background:var(--good); }
+.autobk-switch.on::after { transform:translateX(18px); }
+
+/* 모달 */
+.add-modal-bg, .del-modal-bg, .modal-backdrop { background:rgba(0,0,0,.45); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.add-modal, .del-modal, .modal { background:var(--card); border:none; border-radius:var(--radius-lg); box-shadow:var(--shadow); }
+.add-modal-title, .del-modal-title, .modal-title { font-size:22px; font-weight:600; letter-spacing:-0.025em; }
+.add-modal-title .dot, .modal-title .dot { display:none; }
+.add-modal-label { text-transform:none; letter-spacing:0; font-size:13px; font-weight:500; }
+.add-modal-preview { background:var(--card2); border:none; border-radius:16px; }
+.chip { border:none; background:var(--card2); color:var(--accent); font-weight:500; }
+
+
+.theme-btn { width:36px; height:36px; border-radius:50%; border:none; background:var(--card2); color:var(--ink); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.theme-btn svg { width:18px; height:18px; }
+.theme-btn:active { transform:scale(.94); }
+
+/* ===== 백업·설정 그룹 ===== */
+.controls-bar { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; justify-content:stretch; gap:14px; }
+.ctl-group { background:var(--card); border-radius:var(--radius-lg); padding:20px 22px; display:flex; flex-direction:column; }
+.ctl-title { font-size:17px; font-weight:600; letter-spacing:-0.02em; }
+.ctl-desc { font-size:13px; color:var(--muted); margin:4px 0 14px; line-height:1.55; max-width:62ch; }
+.ctl-btns { display:flex; flex-wrap:wrap; gap:8px; }
+.ctl-btns .btn, .ctl-btns .file-input-label { background:var(--card2) !important; }
+.ctl-btns .btn-excel, .ctl-btns .file-label-excel { color:var(--good); }
+.ctl-auto { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin-top:auto; padding-top:14px; border-top-color:var(--border); border-top:1px solid var(--border); }
+.ctl-auto .autobk-toggle { background:transparent !important; padding:0; }
+@media (max-width:900px) { .controls-bar { grid-template-columns:1fr; } }
+@media (max-width:680px) {
+  .ctl-group { padding:20px 18px; }
+  .ctl-btns { display:grid; grid-template-columns:1fr 1fr; }
+  .ctl-btns .btn, .ctl-btns .file-input-label { width:100%; }
+}
+
+.backup-banner { display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap; background:var(--card); border-radius:var(--radius-lg); padding:16px 22px; margin-bottom:16px; }
+.backup-banner-msg { font-size:14px; line-height:1.5; flex:1 1 280px; }
+.backup-banner-actions { display:flex; gap:8px; }
+.chip-sm { margin-top:8px; font-size:12px; padding:5px 11px; align-self:flex-start; }
+
+/* ===== 실행 취소 토스트 ===== */
+.undo-toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%,24px); opacity:0; pointer-events:none; z-index:3500;
+  display:flex; align-items:center; gap:6px; padding:8px 8px 8px 20px; border-radius:980px; background:var(--ink); color:var(--bg);
+  font-size:14px; box-shadow:var(--shadow); transition:opacity .25s, transform .25s; }
+.undo-toast.show { opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+.undo-toast button { background:transparent; border:none; color:#2997ff; font:inherit; font-weight:600; padding:6px 14px; border-radius:980px; cursor:pointer; }
+:root:not([data-theme="dark"]) .undo-toast button { color:#5ab0ff; }
+
+/* ===== 기록 필터 ===== */
+.rec-filter { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 14px; }
+.rf-chip { border:none; background:var(--card2); color:var(--muted); font:inherit; font-size:13px; font-weight:500; padding:6px 14px; border-radius:980px; cursor:pointer; }
+.rf-chip.active { background:var(--ink); color:var(--bg); font-weight:600; }
+.rf-count { margin-left:auto; font-size:13px; color:var(--muted); }
+
+/* ===== 금액 숨기기 ===== */
+body.privacy :is(.k-invested,.k-btc,.k-value) .kpi-val,
+body.privacy :is(.k-value,.k-return) .kpi-sub,
+body.privacy #goalAvgPrice, body.privacy #goalCurrentBtc, body.privacy #goalRemain,
+body.privacy #sumAvg, body.privacy #sumLast, body.privacy #sumPnl,
+body.privacy .year-row .yr-stat:nth-child(3), body.privacy .year-row .yr-stat:nth-child(4), body.privacy .year-detail,
+body.privacy .ins:nth-child(-n+3) .ins-v, body.privacy .recent-row .rb, body.privacy .recent-row strong,
+body.privacy #chart .amt, body.privacy #holdChart .amt, body.privacy #monthChart .amt, body.privacy .chart-tip,
+body.privacy .td-input:not(.date-input), body.privacy .val-chip,
+body.privacy #thumbInvested, body.privacy #thumbBtc, body.privacy #thumbValue, body.privacy #thumbPnl, body.privacy #thumbPrice, body.privacy #thumbAvg, body.privacy #thumbLast,
+body.privacy #livePriceVal, body.privacy #holdSub .amt { filter:blur(7px); user-select:none; pointer-events:none; }
+
+/* ===== 분석 카드 2종 ===== */
+.analytics-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; align-items:start; }
+.an-sub { font-size:13px; color:var(--muted); line-height:1.55; margin:-8px 0 14px; min-height:40px; }
+.an-svg { width:100%; height:auto; display:block; color:var(--ink); }
+.an-note { font-size:12px; color:var(--muted); margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 16px; }
+.an-note i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
+.an-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+
+/* ===== 업적 · 배지 ===== */
+.achv-card { margin-bottom:16px; }
+.achv-head { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
+.achv-stat { background:var(--card2); border-radius:20px; padding:18px 20px; }
+.achv-stat .l { font-size:13px; color:var(--muted); }
+.achv-stat .v { font-size:30px; font-weight:600; letter-spacing:-0.03em; margin-top:4px; line-height:1.1; }
+.achv-stat .s { font-size:12px; color:var(--muted); margin-top:6px; }
+.achv-bar { height:6px; background:var(--border); border-radius:99px; margin-top:10px; overflow:hidden; }
+.achv-bar i { display:block; height:100%; background:var(--btc); border-radius:99px; }
+.stamp-wrap { background:var(--card2); border-radius:20px; padding:18px 20px; margin-bottom:8px; }
+.stamp-head { font-size:14px; font-weight:600; }
+.stamp-sub { font-size:12px; color:var(--muted); margin:2px 0 14px; }
+.stamp-board { display:flex; flex-wrap:wrap; gap:7px; }
+.stamp { width:36px; height:36px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--muted2); border:1.5px dashed var(--border2); font-variant-numeric:tabular-nums; }
+.stamp.on { background:linear-gradient(135deg,#ffe08a,#e3a008); border:none; color:rgba(0,0,0,.62); }
+.stamp.big { width:42px; height:42px; font-size:12px; }
+.stamp.big.on { background:linear-gradient(135deg,#c5ecff,#4aa8e8); }
+.badge-group-title { font-size:17px; font-weight:600; letter-spacing:-0.02em; margin:26px 0 12px; }
+.badge-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px; }
+.badge { background:var(--card2); border-radius:20px; padding:16px 10px 14px; text-align:center; }
+.badge .medal { width:62px; height:62px; }
+.badge.locked .b-title { color:var(--muted); }
+.b-title { font-weight:600; font-size:14px; margin-top:8px; letter-spacing:-0.01em; }
+.b-desc { font-size:12px; color:var(--muted); margin-top:2px; }
+.b-meta { font-size:11px; color:var(--muted2); margin-top:6px; font-variant-numeric:tabular-nums; }
+.b-bar { height:4px; background:var(--border); border-radius:99px; margin:8px 8px 0; overflow:hidden; }
+.b-bar i { display:block; height:100%; background:var(--btc); border-radius:99px; }
+.medal.on .glyph { color:rgba(0,0,0,.6); }
+.medal.off .glyph { color:var(--muted2); }
+.achv-teaser { display:none; }
+.badge-modal-bg { display:none; position:fixed; inset:0; z-index:4000; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.5); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.badge-modal-bg.open { display:flex; }
+.badge-modal { background:var(--card); border-radius:28px; padding:30px 26px 24px; max-width:440px; width:100%; text-align:center; box-shadow:var(--shadow); }
+.bm-title { font-size:22px; font-weight:600; letter-spacing:-0.025em; }
+.bm-list { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin:22px 0 24px; }
+.bm-item { width:132px; }
+.bm-item .medal { width:88px; height:88px; animation:medalPop .55s cubic-bezier(.2,1.4,.4,1) both; }
+.bm-item .b-title { font-size:15px; }
+@keyframes medalPop { from { transform:scale(.4) rotate(-14deg); opacity:0; } to { transform:none; opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .bm-item .medal { animation:none; } .undo-toast { transition:none; } }
+@media (max-width:900px) { .analytics-grid { grid-template-columns:1fr; } .achv-head { grid-template-columns:1fr; } }
+/* 보정 */
+.wrap { max-width:1280px; }
+.controls-bar { padding:0; background:none; border:none; margin-bottom:16px; }
+.controls-bar .btn-ghost, .controls-bar .file-input-label:not(.file-label-excel), .controls-bar .autobk-toggle { background:var(--card); }
+.controls-bar .btn-excel, .controls-bar .file-label-excel { background:var(--card); color:var(--good); }
+.info-note { background:var(--card2) !important; border:none !important; color:var(--muted) !important; border-radius:14px; }
+.insight-stats { grid-template-columns:repeat(2,1fr) !important; }
+
+/* 푸터 */
+.page-footer { border-top:1px solid var(--border); margin-top:40px; }
+.page-footer a { color:var(--accent); }
+.footer-copyright { color:var(--muted); font-weight:400; }
+.footer-copyright a { color:var(--ink); font-weight:600; }
+
+/* 썸네일(이미지로 저장되는 카드)은 어두운 고정 디자인 유지 */
+.thumb-card { --ink:#f5f5f7; --muted:#a1a1a6; --muted2:#86868b; --card2:rgba(255,255,255,.08); --border:rgba(255,255,255,.12);
+  color:#f5f5f7; background:linear-gradient(160deg,#0a0a0a 0%,#1c1c1e 100%); border:none; border-radius:28px; box-shadow:none; }
+.thumb-card::before, .thumb-card::after { display:none; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:1100px) {
@@ -665,15 +986,114 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   .content-grid { grid-template-columns:1fr; }
 }
 @media (max-width:680px) {
-  .wrap { padding:14px 12px; }
+  /* 기본 레이아웃 */
+  .wrap { padding:12px 10px; }
   .kpi-grid { grid-template-columns:1fr 1fr; gap:10px; }
   .kpi-val { font-size:22px; }
   .thumb-kpis { grid-template-columns:1fr; }
   .thumb-title { font-size:24px; }
   .thumb-card { padding:20px; }
-  .topbar { flex-direction:column; align-items:flex-start; }
+  .topbar { flex-direction:column; align-items:flex-start; gap:8px; }
   .live-price-area { flex-wrap:wrap; }
-  .controls-bar { flex-direction:column; align-items:flex-start; }
+  .controls-bar { flex-direction:column; align-items:stretch; gap:8px; }
+  .controls-left { flex-wrap:wrap; }
+  .controls-right { justify-content:flex-start; }
+
+  /* 툴바 */
+  .toolbar { flex-direction:column; align-items:stretch; gap:8px; }
+  .toolbar-left { flex-wrap:wrap; }
+  .toolbar-right { margin-left:0; width:100%; }
+  .search-input { width:100%; min-width:0; box-sizing:border-box; }
+
+  /* 저장 바 */
+  .save-edits-bar { flex-direction:column; align-items:stretch; gap:10px; }
+  .save-edits-actions { display:flex; gap:8px; }
+  .save-edits-actions .btn { flex:1; text-align:center; }
+
+  /* 테이블 → 모바일 카드 뷰로 전환 */
+  .table-container {
+    border:none; background:transparent;
+    overflow:visible; max-height:none;
+  }
+  table, thead, tbody, th, td, tr { display:block; }
+  table { min-width:0 !important; width:100% !important; }
+  .table-container { max-width:100%; }
+  thead { display:none; }               /* 헤더 숨김 */
+  tbody tr {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    margin-bottom:10px;
+    padding:12px 14px;
+    position:relative;
+  }
+  tbody tr.dup-row { background:rgba(247,147,26,.06); }
+  tbody td {
+    padding:4px 0;
+    display:flex; align-items:center;
+    justify-content:space-between;
+    font-size:13px; border:none;
+    min-height:32px;
+  }
+  tbody td.right { text-align:left; }
+  tbody td.center { justify-content:flex-start; }
+
+  /* 라벨 자동 생성 (data-label 속성 사용) */
+  tbody td::before {
+    content:attr(data-label);
+    font-size:10px; font-weight:800;
+    color:var(--muted); text-transform:uppercase;
+    letter-spacing:.05em; min-width:70px; flex-shrink:0;
+  }
+
+  /* input 영역 */
+  .td-input {
+    width:auto; flex:1;
+    text-align:right; max-width:160px;
+    font-size:14px; padding:7px 10px;
+    border:1px solid var(--border2);
+    background:var(--card2);
+  }
+  .td-input:focus { border-color:var(--accent2); }
+  .td-input.date-input {
+    text-align:left; max-width:180px;
+    font-size:14px;
+  }
+
+  /* 회차 배지를 카드 우상단에 표시 */
+  td:first-child {
+    position:absolute; top:12px; right:14px;
+    min-height:0; padding:0; border:none;
+    flex:none; width:auto;
+  }
+  td:first-child::before { display:none; }
+
+  /* 삭제 버튼을 좌상단으로 */
+  td:last-child {
+    position:absolute; top:10px; left:10px;
+    min-height:0; padding:0; border:none;
+    flex:none; width:auto;
+  }
+  td:last-child::before { display:none; }
+  .del-btn { width:26px; height:26px; font-size:13px; }
+
+  /* 카드 본문 위 여백 (삭제·회차 버튼 공간) */
+  tbody tr { padding-top:42px; }
+
+  /* 누적금액·누적수량·평가금액·수익률 → 작은 폰트로 */
+  .val-chip { font-size:13px; font-weight:700; }
+
+  /* 중복 뱃지 */
+  .dup-badge { display:inline-block; margin-left:6px; }
+
+  /* 페이지네이션 */
+  .pagination { flex-direction:column; align-items:center; gap:8px; }
+  .pg-btns { flex-wrap:wrap; justify-content:center; }
+  .pg-btn { padding:6px 11px; font-size:13px; }
+
+  /* 목표 패널 */
+  .goal-panel { grid-template-columns:1fr; }
+  .goal-value, .goal-pct { font-size:26px; }
 }
 @media print {
   .topbar, .toolbar, .controls-bar, .edit-section, .fab, .thumb-actions,
@@ -681,13 +1101,174 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   body { background:#fff; color:#000; }
   .card, .kpi-card, .thumb-card { background:#fff; border:1px solid #ddd; }
 }
+
+
+/* ===== 차트 카드 하단 인사이트 (빈 공간 활용) ===== */
+.chart-col { position:sticky; top:12px; }
+.insight-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+.ins { background:var(--card2); border:1px solid var(--border); border-radius:14px; padding:12px 14px; }
+.ins-l { font-size:11px; font-weight:800; color:var(--muted); }
+.ins-v { font-size:15px; font-weight:800; margin-top:4px; }
+.ins-s { font-size:11px; color:var(--muted2); margin-top:2px; }
+.recent-title { font-size:13px; font-weight:800; margin:18px 0 8px; color:var(--ink); }
+.recent-list { display:flex; flex-direction:column; gap:6px; }
+.recent-row { display:grid; grid-template-columns:44px 1fr auto auto; gap:12px; align-items:center; padding:8px 12px; background:var(--card2); border-radius:10px; font-size:13px; }
+.recent-row .rn { color:var(--muted); font-weight:700; }
+.recent-row .rb { color:var(--muted); font-size:12px; }
+@media (max-width:1100px){ .chart-col{position:static;} .insight-stats{grid-template-columns:repeat(2,1fr);} }
+
+/* ===== PWA 설치 카드 / 설치된 앱 모드 ===== */
+.install-card { display:flex; align-items:center; gap:12px; padding:14px 16px; margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(247,147,26,.14),rgba(59,130,246,.10)); border:1px solid rgba(247,147,26,.3); border-radius:16px; }
+.install-ic { font-size:26px; }
+.install-body { flex:1; min-width:0; }
+.install-title { font-weight:800; font-size:14px; }
+.install-desc { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.5; }
+@media (display-mode: standalone) { .footer-sub .web-only { display:none; } }
+/* ===================== MOBILE-FIRST LAYER ===================== */
+.bottom-nav, .sheet-grip { display:none; }
+.date-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.chip {
+  padding:6px 12px; border-radius:99px; border:1px solid var(--border2);
+  background:var(--card2); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer;
+}
+.chip:active { background:var(--accent-glow); border-color:var(--accent); }
+
+@media (max-width:680px) {
+  html { -webkit-text-size-adjust:100%; }
+  body { font-size:15px; -webkit-tap-highlight-color:transparent; overscroll-behavior-y:none; }
+  .wrap { padding:calc(10px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom)); z-index:auto; }
+
+  /* 탭별 화면 전환 */
+  body[data-tab="home"]    [data-view]:not([data-view~="home"])    { display:none !important; }
+  body[data-tab="records"] [data-view]:not([data-view~="records"]) { display:none !important; }
+  body[data-tab="more"]    [data-view]:not([data-view~="more"])    { display:none !important; }
+  .fab, .info-note { display:none !important; }
+
+  /* 상단바: 한 줄 컴팩트 */
+  .topbar { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+  .live-price-area { width:100%; display:flex; align-items:center; gap:8px; }
+  .live-btn { min-height:42px; padding:0 14px; }
+
+  /* KPI: 가로 스와이프 대신 2x2 큰 카드 */
+  .kpi-grid { gap:8px; margin-bottom:12px; }
+  .kpi-card { padding:14px; border-radius:18px; }
+  .kpi-val { font-size:20px; }
+
+  /* 목표 패널: 진행률을 맨 위로 */
+  .goal-panel { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .goal-box.g-progress { order:-1; }
+  .goal-input, .goal-save-btn { min-height:44px; font-size:16px; }
+
+  /* 카드/차트 */
+  .card { border-radius:20px; padding:14px; }
+  .chart-header { flex-direction:column; align-items:flex-start; }
+  .chart-filter { width:100%; }
+  .cf-btn { flex:1; min-height:36px; font-size:12px; }
+
+  /* 입력은 16px 이상 (iOS 자동 확대 방지) + 터치 영역 확대 */
+  input, select, .td-input, .search-input, .add-modal-input { font-size:16px !important; }
+  .btn, .btn-sm { min-height:44px; padding:0 14px; font-size:14px; border-radius:12px; justify-content:center; text-align:center; display:inline-flex; align-items:center; }
+  .file-input-label { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+
+  /* 기록 탭: 검색바 상단 고정, 버튼은 작게 */
+  .toolbar-left .btn-primary { display:none; }          /* 하단 ＋ 버튼으로 대체 */
+  .toolbar-right { position:sticky; top:0; z-index:5; background:var(--card); padding:6px 0; }
+  .save-edits-bar { position:sticky; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:30; box-shadow:var(--shadow); background:var(--card); }
+  .del-btn { width:36px; height:36px; font-size:16px; }
+  tbody tr { padding-top:48px; }
+
+  /* 백업·설정 탭: 2열 버튼 그리드 */
+  .controls-bar { padding:0; background:none; border:none; gap:14px; }
+  .controls-left { display:grid !important; grid-template-columns:1fr 1fr; gap:8px; }
+  .controls-left .btn, .controls-left .file-input-label { width:100%; text-align:center; }
+  .controls-left .btn:nth-child(n+1) { justify-content:center; }
+  .controls-right { flex-direction:column; align-items:flex-start; gap:8px; padding:14px; background:var(--card); border-radius:16px; }
+
+  /* 하단 탭바 */
+  .bottom-nav {
+    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60;
+    align-items:center; justify-content:space-around;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    background:var(--nav-bg); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--border2);
+  }
+  .bn-item {
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+    background:none; border:none; color:var(--muted); font-size:11px; font-weight:700;
+    min-height:48px; justify-content:center; cursor:pointer; font-family:inherit;
+  }
+  .bn-ic { line-height:1; display:flex; } .bn-svg { width:24px; height:24px; }
+  .bn-item.active { color:var(--accent); }
+  .bn-add {
+    flex:0 0 58px; width:58px; height:58px; margin-top:-26px; border-radius:50%;
+    border:4px solid var(--bg); background:var(--ink); color:var(--bg);
+    font-size:30px; font-weight:800; line-height:1; cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .bn-add:active { transform:scale(.94); }
+
+  /* 매수 추가 = 바텀시트 */
+  .add-modal-bg { align-items:flex-end !important; padding:0 !important; }
+  .add-modal {
+    width:100% !important; max-width:none !important; max-height:92dvh; overflow-y:auto;
+    border-radius:24px 24px 0 0 !important; padding:10px 18px calc(18px + env(safe-area-inset-bottom)) !important;
+    animation:sheetUp .22s ease-out;
+  }
+  .sheet-grip { display:block; width:44px; height:5px; border-radius:99px; background:var(--border2); margin:2px auto 12px; }
+  .add-modal-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .add-modal-input { min-height:48px; }
+  .add-modal-actions { position:sticky; bottom:0; background:var(--card); padding-top:8px; }
+  .add-modal-actions .btn { flex:1; }
+  .del-modal-bg, .modal-backdrop { padding:12px; }
+  .toast, #saveStatus { scroll-margin-bottom:90px; }
+}
+@keyframes sheetUp { from { transform:translateY(40px); opacity:.4; } to { transform:none; opacity:1; } }
+
+@media (max-width:680px) {
+  .topbar { margin:0 -12px 16px; padding:10px 12px; flex-wrap:nowrap; }
+  .live-price-area { width:auto; }
+  .live-price-time { display:none; }
+  .kpi-grid { gap:1px; margin-bottom:12px; }
+  .kpi-card { border-radius:0; padding:20px 18px; }
+  .kpi-val { font-size:24px; }
+  .goal-box { padding:22px 20px; }
+  .goal-value, .goal-pct { font-size:30px; }
+  .card { padding:20px 16px; }
+  .card-title { font-size:20px; }
+}
+@media print { .bottom-nav { display:none !important; } }
+
+@media (max-width:680px) {
+  body[data-tab="achv"] [data-view]:not([data-view~="achv"]) { display:none !important; }
+  .bn-item { font-size:10.5px; }
+  .undo-toast { bottom:calc(92px + env(safe-area-inset-bottom)); max-width:calc(100vw - 24px); }
+  .achv-teaser { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); border-radius:var(--radius-lg); padding:16px 20px; margin-bottom:12px; cursor:pointer; }
+  .achv-teaser .t-main { font-size:15px; font-weight:600; letter-spacing:-0.02em; }
+  .achv-teaser .t-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .achv-teaser .t-go { color:var(--accent); font-size:13px; font-weight:600; white-space:nowrap; }
+  .analytics-grid { gap:12px; margin-bottom:12px; }
+  .badge-grid { grid-template-columns:repeat(2,1fr); }
+  .stamp { width:32px; height:32px; font-size:10px; } .stamp.big { width:38px; height:38px; }
+  .rec-filter { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin-left:-4px; padding:0 4px 2px; }
+  .rec-filter::-webkit-scrollbar { display:none; }
+  .rf-chip { flex:none; } .rf-count { flex:none; padding-left:8px; }
+  .badge-modal-bg { align-items:flex-end; padding:0; }
+  .badge-modal { border-radius:28px 28px 0 0; max-width:none; padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
+}
 </style>
 </head>
-<body>
+<body data-tab="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="medalT1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efc29a"/><stop offset="1" stop-color="#b9743f"/></linearGradient>
+  <linearGradient id="medalT2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f6f8"/><stop offset="1" stop-color="#a3a9b3"/></linearGradient>
+  <linearGradient id="medalT3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58f"/><stop offset="1" stop-color="#e0a006"/></linearGradient>
+  <linearGradient id="medalT4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9edff"/><stop offset="1" stop-color="#4aa8e8"/></linearGradient>
+</defs></svg>
 <div class="wrap">
 
 <!-- TOPBAR -->
-<div class="topbar">
+<div class="topbar" data-view="home">
   <div class="topbar-left">
     <div class="logo-icon">₿</div>
     <div>
@@ -695,6 +1276,8 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
     </div>
   </div>
   <div class="live-price-area">
+    <button id="privacyBtn" class="theme-btn" onclick="togglePrivacy()" aria-label="금액 숨기기" title="금액 숨기기"></button>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()" aria-label="다크 모드 전환" title="다크 모드 전환"></button>
     <button class="live-btn" onclick="fetchLivePrice()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/></svg>
       실시간 BTC 조회
@@ -704,10 +1287,19 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   </div>
 </div>
 
+<!-- BACKUP BANNER -->
+<div id="backupBanner" class="backup-banner" data-view="home" style="display:none">
+  <div id="backupBannerMsg" class="backup-banner-msg"></div>
+  <div class="backup-banner-actions">
+    <button class="btn btn-primary btn-sm" onclick="exportBackup()">지금 JSON 저장</button>
+    <button class="btn btn-ghost btn-sm" onclick="dismissBackupBanner()">나중에</button>
+  </div>
+</div>
+
 <!-- KPI GRID -->
-<div class="kpi-grid">
+<div class="kpi-grid" data-view="home">
   <div class="kpi-card k-invested">
-    <div class="kpi-icon">💰</div>
+    <div class="kpi-icon"></div>
     <div class="kpi-label">총 투자금</div>
     <div id="kpiInvested" class="kpi-val">-</div>
     <div id="kpiRounds" class="kpi-sub">-</div>
@@ -719,23 +1311,25 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
     <div class="kpi-sub">누적 BTC 수량</div>
   </div>
   <div class="kpi-card k-value">
-    <div class="kpi-icon">📈</div>
+    <div class="kpi-icon"></div>
     <div class="kpi-label">현재 평가금액</div>
     <div id="kpiValue" class="kpi-val">-</div>
     <div id="kpiPrice" class="kpi-sub">-</div>
   </div>
   <div class="kpi-card k-return" id="kpiReturnCard">
-    <div class="kpi-icon">🎯</div>
+    <div class="kpi-icon"></div>
     <div class="kpi-label">현재 수익률</div>
     <div id="kpiReturn" class="kpi-val">-</div>
     <div id="kpiPnl" class="kpi-sub">-</div>
   </div>
 </div>
 
+<div id="achvTeaser" class="achv-teaser" data-view="home" onclick="setTab('achv')" role="button" tabindex="0"></div>
+
 <!-- GOAL PANEL -->
-<div class="goal-panel">
+<div class="goal-panel" data-view="home">
   <div class="goal-box g-set">
-    <div class="goal-label">🎯 목표 BTC 설정</div>
+    <div class="goal-label">목표 BTC 설정</div>
     <div class="goal-input-row">
       <input id="btcGoal" class="goal-input" type="number" step="0.00000001" min="0" placeholder="예: 1" />
       <button class="goal-save-btn" onclick="saveGoal()">저장</button>
@@ -743,12 +1337,12 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
     <div class="goal-hint">목표 수량 입력 후 저장하면 진행률이 반영됩니다.</div>
   </div>
   <div class="goal-box g-avg">
-    <div class="goal-label">📊 평균 매수가</div>
+    <div class="goal-label">평균 매수가</div>
     <div id="goalAvgPrice" class="goal-value">-</div>
     <div class="goal-sub">총 투자금 ÷ 총 보유 BTC</div>
   </div>
   <div class="goal-box g-progress">
-    <div class="goal-label">🏁 목표 진행률</div>
+    <div class="goal-label">목표 진행률</div>
     <div id="goalPct" class="goal-pct">-</div>
     <div id="goalRemain" class="goal-remain">목표를 설정하면 진행률이 표시됩니다.</div>
     <div id="goalForecast" class="forecast-chip" style="display:none"></div>
@@ -765,7 +1359,7 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
 </div>
 
 <!-- MAIN CONTENT -->
-<div class="content-grid">
+<div class="content-grid" data-view="home">
   <!-- CHART -->
   <div class="card chart-col">
     <div class="chart-header">
@@ -783,11 +1377,14 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
       </div>
       <div id="chartTip" class="chart-tip"></div>
       <div class="legend">
-        <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>누적 투자금</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>당시 평가금액</div>
-        <div class="legend-item"><div class="legend-dot" style="background:#a78bfa;opacity:.8"></div>평단가 기준</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8e8e93"></div>누적 투자금</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ff9500"></div>당시 평가금액</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#af52de;opacity:.8"></div>평단가 기준</div>
       </div>
     </div>
+    <div id="insightStats" class="insight-stats"></div>
+    <div class="recent-title">최근 매수 10건</div>
+    <div id="recentList" class="recent-list"></div>
   </div>
 
   <!-- SUMMARY -->
@@ -805,7 +1402,7 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
     <div class="section-divider"></div>
 
     <!-- 연도별 통계 -->
-    <div class="year-summary-title">📅 연도별 투자 현황</div>
+    <div class="year-summary-title">연도별 투자 현황</div>
     <div id="yearSummaryList"></div>
 
     <div class="section-divider"></div>
@@ -818,12 +1415,7 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
 
     <!-- THUMB ACTIONS -->
     <div class="thumb-actions">
-      <button class="btn btn-primary btn-sm" onclick="toggleThumbOnly()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
-        썸네일 모드
-      </button>
-      <button class="btn btn-ghost btn-sm" onclick="scrollToThumbnail()">썸네일로 이동</button>
-      <button class="btn btn-ghost btn-sm" onclick="downloadCapture()">
+      <button class="btn btn-primary btn-sm" onclick="downloadCapture()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         이미지 저장
       </button>
@@ -868,54 +1460,109 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   </div>
 </div>
 
-<!-- CONTROLS BAR -->
-<div class="controls-bar">
-  <div class="controls-left">
-    <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ 인쇄</button>
-    <button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV 저장</button>
-    <button class="btn btn-ghost btn-sm" onclick="exportJSON()">JSON 저장</button>
-    <button class="btn btn-excel btn-sm" onclick="exportExcel()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      엑셀 저장
-    </button>
-    <label class="file-input-label file-label-excel" for="excelFile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      엑셀 불러오기
-    </label>
-    <input id="excelFile" type="file" accept=".xlsx,.xls" class="hidden" />
-    <button class="btn btn-ghost btn-sm" onclick="exportBackup()">📦 전체 백업</button>
-    <label class="file-input-label" for="backupFile">백업 불러오기</label>
-    <input id="backupFile" type="file" accept=".json" class="hidden" />
+<!-- PWA INSTALL CARD -->
+<div id="installCard" class="install-card" data-view="more" style="display:none">
+  <div class="install-ic"></div>
+  <div class="install-body">
+    <div class="install-title">홈 화면에 앱처럼 설치</div>
+    <div id="installDesc" class="install-desc">설치하면 주소창 없이 전체 화면으로 열리고, 인터넷이 없어도 실행됩니다.</div>
   </div>
-  <div class="controls-right">
-    <span id="backupTimeLabel" class="backup-time"></span>
+  <button id="installBtn" class="btn btn-primary btn-sm" style="display:none" onclick="doInstall()">설치</button>
+</div>
+
+<!-- ANALYTICS -->
+<div class="analytics-grid" data-view="home">
+  <div class="card">
+    <div class="card-title">보유량 추이 · 목표 경로</div>
+    <div id="holdSub" class="an-sub"></div>
+    <svg id="holdChart" class="an-svg" viewBox="0 0 640 300" role="img" aria-label="보유량 추이와 목표 달성 경로"></svg>
+    <div class="an-note"><span><i style="background:#ff9500"></i>누적 보유량</span><span><i style="background:#ff9500;opacity:.45"></i>목표까지 예상 경로(최근 8회 속도)</span><span><i style="background:#8e8e93"></i>목표</span></div>
+  </div>
+  <div class="card">
+    <div class="an-head">
+      <div class="card-title">월별 평균 매수가</div>
+      <div id="monthFilter" class="chart-filter">
+        <button class="cf-btn" data-n="12" onclick="setMonthRange(12)">12개월</button>
+        <button class="cf-btn active" data-n="24" onclick="setMonthRange(24)">24개월</button>
+        <button class="cf-btn" data-n="0" onclick="setMonthRange(0)">전체</button>
+      </div>
+    </div>
+    <div id="monthSub" class="an-sub"></div>
+    <svg id="monthChart" class="an-svg" viewBox="0 0 640 300" role="img" aria-label="월별 평균 매수가"></svg>
+    <div class="an-note"><span><i style="background:#ff9500"></i>평단가 이하로 매수한 달</span><span><i style="background:#8e8e93"></i>평단가보다 비싸게 매수한 달</span><span><i style="background:#af52de"></i>현재 평단가</span></div>
   </div>
 </div>
 
+<!-- ACHIEVEMENTS -->
+<section id="achvSection" class="card achv-card" data-view="achv">
+  <div class="card-title">업적 · 배지</div>
+  <div id="achvBody"></div>
+</section>
+
+<!-- CONTROLS BAR -->
+<div class="controls-bar" data-view="more">
+  <section class="ctl-group">
+    <div class="ctl-title">JSON 백업 · 복원</div>
+    <div class="ctl-desc">모든 매수 기록과 목표 BTC를 JSON 파일 하나로 저장합니다. 기기를 바꾸거나 데이터가 사라졌을 때 이 파일을 불러오면 그대로 복원됩니다.</div>
+    <div class="ctl-btns">
+      <button class="btn btn-ghost btn-sm" onclick="exportBackup()">JSON 저장</button>
+      <label class="file-input-label" for="backupFile">JSON 불러오기</label>
+      <input id="backupFile" type="file" accept=".json" class="hidden" />
+    </div>
+    <div class="ctl-auto">
+      <div class="autobk-toggle">
+        <div id="autobkSwitch" class="autobk-switch" onclick="toggleAutoBackup()"></div>
+        <span class="autobk-label">기록을 저장할 때마다 <strong>JSON 파일 자동 저장</strong></span>
+      </div>
+      <span id="backupTimeLabel" class="backup-time"></span>
+    </div>
+  </section>
+
+  <section class="ctl-group">
+    <div class="ctl-title">엑셀 · CSV</div>
+    <div class="ctl-desc">엑셀에서 열어 보거나 고친 뒤 다시 불러올 수 있습니다. 불러오면 현재 기록이 교체됩니다. CSV는 저장만 가능합니다.</div>
+    <div class="ctl-btns">
+      <button class="btn btn-excel btn-sm" onclick="exportExcel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        엑셀 저장
+      </button>
+      <label class="file-input-label file-label-excel" for="excelFile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        엑셀 불러오기
+      </label>
+      <input id="excelFile" type="file" accept=".xlsx,.xls" class="hidden" />
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">CSV 저장</button>
+    </div>
+  </section>
+</div>
+
 <!-- EDIT SECTION -->
-<div class="card edit-section">
+<div class="card edit-section" data-view="records">
   <div class="card-title" style="margin-bottom:12px"><span class="dot"></span>매수 기록 편집</div>
   <div class="info-note">
     날짜·금액·BTC 가격을 입력하면 누적금액, 누적수량, 당시 평가금액, 당시 수익률이 <strong>자동 계산</strong>됩니다.
-    수량은 필요하면 직접 수정할 수 있습니다. 수정 내용은 <strong>자동 저장</strong>됩니다.
-    PC를 바꾸기 전엔 <strong>전체 백업</strong>으로 파일을 저장해 두세요.
+    수량은 필요하면 직접 수정할 수 있습니다. 셀을 수정한 뒤 <strong>변경사항 저장</strong> 버튼을 눌러야 반영됩니다.
+    기기를 바꾸기 전엔 <strong>JSON 저장</strong>으로 기록을 보관해 두세요.
     미래 날짜 기록은 자동으로 제외됩니다.
+  </div>
+  <div id="saveEditsBar" class="save-edits-bar">
+    <div class="save-edits-msg">수정된 내용이 있습니다.<span>저장 버튼을 눌러야 반영됩니다.</span></div>
+    <div class="save-edits-actions">
+      <button class="btn btn-ghost btn-sm" onclick="discardEdits()">되돌리기</button>
+      <button class="btn btn-primary btn-sm" onclick="commitEdits()">변경사항 저장</button>
+    </div>
   </div>
   <div id="saveStatus" class="status-msg"></div>
   <div class="toolbar">
     <div class="toolbar-left">
-      <button class="btn btn-primary btn-sm" onclick="addRow()">+ 행 추가</button>
-      <button class="btn btn-ghost btn-sm" onclick="addNextWeek()">📅 다음 주 자동 추가</button>
-      <button class="btn btn-ghost btn-sm" onclick="duplicateLastRow()">복제</button>
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ 매수 추가</button>
       <button class="btn btn-ghost btn-sm" onclick="sortByDate()">날짜 정렬</button>
-      <button class="btn btn-ghost btn-sm btn-warn" onclick="resetOriginal()">원본으로 되돌리기</button>
     </div>
     <div class="toolbar-right">
-      <input id="searchInput" class="search-input" type="text" placeholder="🔍  날짜 검색 (예: 2024-03)" />
-      <label class="file-input-label" for="importFile">JSON 불러오기</label>
-      <input id="importFile" type="file" accept=".json" class="hidden" />
+      <input id="searchInput" class="search-input" type="text" placeholder=" 날짜 검색 (예: 2024-03)" />
     </div>
   </div>
+  <div id="recFilter" class="rec-filter"></div>
   <div class="table-container">
     <table>
       <thead>
@@ -924,7 +1571,7 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
           <th>일자</th>
           <th class="right">금액</th>
           <th class="right">BTC 가격</th>
-          <th class="right">수량</th>
+          <th class="right">수량 (sats)</th>
           <th class="right">누적금액</th>
           <th class="right">누적수량</th>
           <th class="right">당시 평가금액</th>
@@ -941,10 +1588,51 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   </div>
 </div>
 
+<!-- ADD ROW MODAL -->
+<div id="addModalBg" class="add-modal-bg">
+  <div class="add-modal"><div class="sheet-grip"></div>
+    <div class="add-modal-title"><span class="dot"></span>매수 기록 추가</div>
+    <div class="add-modal-grid">
+      <div class="add-modal-field full">
+        <label class="add-modal-label">매수 일자</label>
+        <input id="amDate" class="add-modal-input" type="date" oninput="updateAddPreview()" />
+        <div class="date-chips">
+          <button type="button" class="chip" onclick="shiftAmDate(-7)">◀ 1주 전</button>
+          <button type="button" class="chip" onclick="setAmSunday('recent')">이번 일요일</button>
+          <button type="button" class="chip" onclick="shiftAmDate(7)">1주 후 ▶</button>
+        </div>
+        <span id="amDow" class="add-modal-hint"></span>
+      </div>
+      <div class="add-modal-field">
+        <label class="add-modal-label">투자 금액 (원)</label>
+        <input id="amAmount" class="add-modal-input" type="text" inputmode="numeric" autocomplete="off" placeholder="100,000" oninput="fmtLive(this);updateAddPreview()" />
+        <span id="amAmountHint" class="add-modal-hint"></span>
+      </div>
+      <div class="add-modal-field">
+        <label class="add-modal-label">₿ BTC 매수가 (원)</label>
+        <input id="amBtcPrice" class="add-modal-input" type="text" inputmode="numeric" autocomplete="off" placeholder="80,000,000" oninput="_amTouched=true;_amPriceSource='';fmtLive(this);updateAddPreview()" />
+        <span id="amPriceHint" class="add-modal-hint">매수 시점 BTC 가격</span>
+        <button type="button" class="chip chip-sm" onclick="fillLivePrice(true)">업비트 현재가 다시 불러오기</button>
+      </div>
+      <div class="add-modal-field full">
+        <label class="add-modal-label">수량 (sats) <span style="font-weight:400;color:var(--muted2)">— 금액 ÷ BTC 가격으로 자동 계산</span></label>
+        <input id="amQty" class="add-modal-input" type="text" inputmode="numeric" autocomplete="off" placeholder="BTC 가격을 입력하면 자동 계산" oninput="fmtLive(this);updateAddPreview()" />
+        <span id="amQtyHint" class="add-modal-hint">1 BTC = 100,000,000 sats</span>
+      </div>
+    </div>
+    <div id="amPreview" class="add-modal-preview" style="display:none"></div>
+    <div id="amErr" class="add-modal-err"></div>
+    <div class="add-modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeAddModal()">취소</button>
+      <button class="btn btn-primary btn-sm" onclick="confirmAddRow()">추가하기</button>
+    </div>
+  </div>
+</div>
+
 <!-- DELETE CONFIRM MODAL -->
 <div id="delModalBg" class="del-modal-bg">
   <div class="del-modal">
-    <div class="del-modal-icon">🗑️</div>
+    <div class="del-modal-icon"></div>
     <div class="del-modal-title">이 행을 삭제할까요?</div>
     <div id="delModalDesc" class="del-modal-desc"></div>
     <div class="del-modal-actions">
@@ -954,22 +1642,46 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
   </div>
 </div>
 
-<div class="page-footer">
+<div class="page-footer" data-view="home more">
   <div class="footer-copyright">
     Copyright ⓒ <a href="https://blog.naver.com/rusiper1000" target="_blank" rel="noopener">타락천사의 경제적 자유 도전기</a> all rights reserved
   </div>
   <div class="footer-sub">
-    이 파일은 인터넷 없이도 열 수 있는 단일 HTML 파일입니다. Chrome에서 더블클릭해 사용하세요. &nbsp;·&nbsp;
+    <span class="web-only">데이터는 이 기기의 브라우저에만 저장됩니다. 정기적으로 JSON 저장으로 기록을 보관해 두세요. &nbsp;·&nbsp;</span>
     <a href="https://blog.naver.com/rusiper1000" target="_blank" rel="noopener">블로그 바로가기 →</a>
   </div>
 </div>
 
 </div><!-- /wrap -->
 
+<!-- BADGE MODAL -->
+<div id="badgeModalBg" class="badge-modal-bg" onclick="if(event.target===this)closeBadgeModal()">
+  <div class="badge-modal" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div id="bmTitle" class="bm-title">새 배지를 획득했어요</div>
+    <div id="bmList" class="bm-list"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="closeBadgeModal()">확인</button>
+  </div>
+</div>
+
+<!-- UNDO TOAST -->
+<div id="undoToast" class="undo-toast" role="status" aria-live="polite">
+  <span id="undoMsg"></span>
+  <button type="button" onclick="undoLast()">실행 취소</button>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="메뉴">
+  <button class="bn-item active" data-tab="home" onclick="setTab('home')"><span class="bn-ic"><svg class="bn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span>요약</span></button>
+  <button class="bn-item" data-tab="records" onclick="setTab('records')"><span class="bn-ic"><svg class="bn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span>기록</span></button>
+  <button class="bn-add" onclick="openAddModal()" aria-label="매수 추가">＋</button>
+  <button class="bn-item" data-tab="achv" onclick="setTab('achv')"><span class="bn-ic"><svg class="bn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><span>업적</span></button>
+  <button class="bn-item" data-tab="more" onclick="setTab('more')"><span class="bn-ic"><svg class="bn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span>설정</span></button>
+</nav>
+
 <!-- FAB -->
 <div class="fab">
   <button class="fab-btn fab-main" onclick="downloadCapture()">
-    📸 이미지 저장
+    이미지 저장
   </button>
 </div>
 
@@ -988,7 +1700,7 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost btn-sm" onclick="closeExcelModal()">취소</button>
-      <button id="excelApplyBtn" class="btn btn-primary btn-sm" onclick="applyExcelImport()">✅ 적용하기</button>
+      <button id="excelApplyBtn" class="btn btn-primary btn-sm" onclick="applyExcelImport()">적용하기</button>
     </div>
   </div>
 </div>
@@ -996,8 +1708,39 @@ body.thumb-only .summary-col { max-width:560px; margin:0 auto; width:100%; }
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-const ORIGINAL_ROWS = [{"date": "2021-07-18", "amount": 100000, "quantity": 0.00265512, "btcPrice": 37640000}, {"date": "2021-07-25", "amount": 100000, "quantity": 0.00250475, "btcPrice": 39934000}, {"date": "2021-08-01", "amount": 100000, "quantity": 0.00206932, "btcPrice": 48325000}, {"date": "2021-08-08", "amount": 100000, "quantity": 0.00199612, "btcPrice": 50237000}, {"date": "2021-08-15", "amount": 100000, "quantity": 0.00184212, "btcPrice": 54285000}, {"date": "2021-08-22", "amount": 100000, "quantity": 0.00172508, "btcPrice": 57968000}, {"date": "2021-08-29", "amount": 100000, "quantity": 0.00174593, "btcPrice": 57277000}, {"date": "2021-09-05", "amount": 100000, "quantity": 0.00172908, "btcPrice": 57834000}, {"date": "2021-09-12", "amount": 100000, "quantity": 0.00181649, "btcPrice": 55051000}, {"date": "2021-09-19", "amount": 100000, "quantity": 0.0017077, "btcPrice": 58558000}, {"date": "2021-09-26", "amount": 100000, "quantity": 0.00190927, "btcPrice": 52370000}, {"date": "2021-10-03", "amount": 100000, "quantity": 0.00171306, "btcPrice": 58375000}, {"date": "2021-10-10", "amount": 100000, "quantity": 0.00149965, "btcPrice": 66680000}, {"date": "2021-10-17", "amount": 100000, "quantity": 0.00133584, "btcPrice": 74859000}, {"date": "2021-10-24", "amount": 100000, "quantity": 0.00133155, "btcPrice": 75043000}, {"date": "2021-10-31", "amount": 100000, "quantity": 0.00136245, "btcPrice": 73325000}, {"date": "2021-11-07", "amount": 100000, "quantity": 0.00133983, "btcPrice": 74636000}, {"date": "2021-11-14", "amount": 100000, "quantity": 0.00128638, "btcPrice": 77737000}, {"date": "2021-11-21", "amount": 100000, "quantity": 0.00135602, "btcPrice": 73745000}, {"date": "2021-11-28", "amount": 100000, "quantity": 0.00143725, "btcPrice": 69725000}, {"date": "2021-12-05", "amount": 100000, "quantity": 0.00162324, "btcPrice": 61605000}, {"date": "2021-12-12", "amount": 100000, "quantity": 0.001638, "btcPrice": 60999000}, {"date": "2021-12-18", "amount": 100000, "quantity": 0.00171632, "btcPrice": 58264000}, {"date": "2021-12-26", "amount": 100000, "quantity": 0.00163267, "btcPrice": 61249000}, {"date": "2022-01-02", "amount": 100000, "quantity": 0.0017301, "btcPrice": 57800000}, {"date": "2022-01-09", "amount": 100000, "quantity": 0.00191772, "btcPrice": 52100000}, {"date": "2022-01-16", "amount": 100000, "quantity": 0.00191, "btcPrice": 52306000}, {"date": "2022-01-23", "amount": 100000, "quantity": 0.00230861, "btcPrice": 43298000}, {"date": "2022-01-30", "amount": 100000, "quantity": 0.00211304, "btcPrice": 47325000}, {"date": "2022-02-06", "amount": 100000, "quantity": 0.00196078, "btcPrice": 51000000}, {"date": "2022-02-13", "amount": 100000, "quantity": 0.00193956, "btcPrice": 51558000}, {"date": "2022-02-20", "amount": 100000, "quantity": 0.00204214, "btcPrice": 48948000}, {"date": "2022-02-27", "amount": 100000, "quantity": 0.00208398, "btcPrice": 47985000}, {"date": "2022-03-06", "amount": 100000, "quantity": 0.00205178, "btcPrice": 48733000}, {"date": "2022-03-13", "amount": 100000, "quantity": 0.00205187, "btcPrice": 48736000}, {"date": "2022-03-20", "amount": 100000, "quantity": 0.0019561, "btcPrice": 51122000}, {"date": "2022-03-27", "amount": 100000, "quantity": 0.00185832, "btcPrice": 53812000}, {"date": "2022-04-03", "amount": 100000, "quantity": 0.00177251, "btcPrice": 56417000}, {"date": "2022-04-10", "amount": 100000, "quantity": 0.00188075, "btcPrice": 53169000}, {"date": "2022-04-17", "amount": 100000, "quantity": 0.00212106, "btcPrice": 50713000}, {"date": "2022-04-24", "amount": 100000, "quantity": 0.00199131, "btcPrice": 50218000}, {"date": "2022-05-01", "amount": 100000, "quantity": 0.0020036, "btcPrice": 49910000}, {"date": "2022-05-08", "amount": 100000, "quantity": 0.00213807, "btcPrice": 46771000}, {"date": "2022-05-15", "amount": 100000, "quantity": 0.00248836, "btcPrice": 40187000}, {"date": "2022-05-22", "amount": 100000, "quantity": 0.00263365, "btcPrice": 37970000}, {"date": "2022-05-29", "amount": 100000, "quantity": 0.00270102, "btcPrice": 37023000}, {"date": "2022-06-05", "amount": 100000, "quantity": 0.002631, "btcPrice": 38003000}, {"date": "2022-06-12", "amount": 100000, "quantity": 0.00269113, "btcPrice": 37159000}, {"date": "2022-06-19", "amount": 100000, "quantity": 0.00402236, "btcPrice": 24861000}, {"date": "2022-06-26", "amount": 100000, "quantity": 0.0035913, "btcPrice": 27840000}, {"date": "2022-07-03", "amount": 100000, "quantity": 0.00391435, "btcPrice": 25547000}, {"date": "2022-07-10", "amount": 100000, "quantity": 0.00355012, "btcPrice": 28168000}, {"date": "2022-07-17", "amount": 100000, "quantity": 0.00358551, "btcPrice": 27890000}, {"date": "2022-07-24", "amount": 100000, "quantity": 0.0033548, "btcPrice": 29807000}, {"date": "2022-07-31", "amount": 100000, "quantity": 0.0031874, "btcPrice": 31373000}, {"date": "2022-08-07", "amount": 100000, "quantity": 0.00325626, "btcPrice": 30710000}, {"date": "2022-08-14", "amount": 100000, "quantity": 0.00306823, "btcPrice": 32592000}, {"date": "2022-08-21", "amount": 100000, "quantity": 0.00342125, "btcPrice": 29229000}, {"date": "2022-08-28", "amount": 100000, "quantity": 0.00362108, "btcPrice": 27610000}, {"date": "2022-09-04", "amount": 100000, "quantity": 0.00364963, "btcPrice": 27400000}, {"date": "2022-09-11", "amount": 100000, "quantity": 0.0033566, "btcPrice": 29792000}, {"date": "2022-09-18", "amount": 100000, "quantity": 0.00354534, "btcPrice": 28250000}, {"date": "2022-09-25", "amount": 100000, "quantity": 0.00368962, "btcPrice": 27103000}, {"date": "2022-10-02", "amount": 100000, "quantity": 0.00359006, "btcPrice": 27850000}, {"date": "2022-10-09", "amount": 100000, "quantity": 0.00359984, "btcPrice": 27779000}, {"date": "2022-10-16", "amount": 100000, "quantity": 0.00363147, "btcPrice": 27537000}, {"date": "2022-10-23", "amount": 100000, "quantity": 0.00362148, "btcPrice": 27613000}, {"date": "2022-10-30", "amount": 100000, "quantity": 0.0034389, "btcPrice": 29079000}, {"date": "2022-11-06", "amount": 100000, "quantity": 0.00336111, "btcPrice": 29752000}, {"date": "2022-11-13", "amount": 100000, "quantity": 0.0042854, "btcPrice": 23335000}, {"date": "2022-11-20", "amount": 100000, "quantity": 0.00431723, "btcPrice": 23163000}, {"date": "2022-11-27", "amount": 100000, "quantity": 0.00440936, "btcPrice": 22679000}, {"date": "2022-12-04", "amount": 100000, "quantity": 0.00440936, "btcPrice": 22878000}, {"date": "2022-12-11", "amount": 100000, "quantity": 0.00438135, "btcPrice": 22824000}, {"date": "2022-12-18", "amount": 100000, "quantity": 0.00450714, "btcPrice": 22187000}, {"date": "2022-12-25", "amount": 100000, "quantity": 0.00455435, "btcPrice": 21957000}, {"date": "2023-01-01", "amount": 100000, "quantity": 0.00475217, "btcPrice": 21042000}, {"date": "2023-01-08", "amount": 100000, "quantity": 0.00464123, "btcPrice": 21546000}, {"date": "2023-01-15", "amount": 100000, "quantity": 0.00383936, "btcPrice": 26034000}, {"date": "2023-01-22", "amount": 100000, "quantity": 0.00351308, "btcPrice": 28567000}, {"date": "2023-01-29", "amount": 100000, "quantity": 0.00344174, "btcPrice": 29055000}, {"date": "2023-02-05", "amount": 100000, "quantity": 0.0033965, "btcPrice": 29442000}, {"date": "2023-02-12", "amount": 100000, "quantity": 0.00353756, "btcPrice": 28268000}, {"date": "2023-02-19", "amount": 100000, "quantity": 0.00314594, "btcPrice": 31788000}, {"date": "2023-02-26", "amount": 100000, "quantity": 0.00323645, "btcPrice": 30898000}, {"date": "2023-03-05", "amount": 100000, "quantity": 0.00334907, "btcPrice": 29859000}, {"date": "2023-03-12", "amount": 100000, "quantity": 0.00362328, "btcPrice": 27600000}, {"date": "2023-03-19", "amount": 100000, "quantity": 0.00277131, "btcPrice": 36084000}, {"date": "2023-03-26", "amount": 100000, "quantity": 0.00272116, "btcPrice": 36726000}, {"date": "2023-04-02", "amount": 100000, "quantity": 0.00265547, "btcPrice": 37658000}, {"date": "2023-04-09", "amount": 100000, "quantity": 0.00269665, "btcPrice": 37083000}, {"date": "2023-04-16", "amount": 100000, "quantity": 0.00250915, "btcPrice": 39854000}, {"date": "2023-04-23", "amount": 100000, "quantity": 0.00271326, "btcPrice": 36856000}, {"date": "2023-04-30", "amount": 100000, "quantity": 0.00256601, "btcPrice": 38970000}, {"date": "2023-05-07", "amount": 100000, "quantity": 0.00259268, "btcPrice": 38570000}, {"date": "2023-05-14", "amount": 100000, "quantity": 0.0027368, "btcPrice": 36538000}, {"date": "2023-05-21", "amount": 100000, "quantity": 0.00274954, "btcPrice": 36370000}, {"date": "2023-05-28", "amount": 100000, "quantity": 0.00279524, "btcPrice": 35775000}, {"date": "2023-06-04", "amount": 100000, "quantity": 0.00279524, "btcPrice": 35775000}, {"date": "2023-06-11", "amount": 100000, "quantity": 0.00290107, "btcPrice": 34469000}, {"date": "2023-06-18", "amount": 100000, "quantity": 0.00286976, "btcPrice": 34846000}, {"date": "2023-06-25", "amount": 100000, "quantity": 0.00245736, "btcPrice": 40694000}, {"date": "2023-07-02", "amount": 100000, "quantity": 0.00245182, "btcPrice": 40784000}, {"date": "2023-07-09", "amount": 100000, "quantity": 0.00249066, "btcPrice": 40150000}, {"date": "2023-07-16", "amount": 100000, "quantity": 0.00256811, "btcPrice": 38939000}, {"date": "2023-07-23", "amount": 100000, "quantity": 0.00258271, "btcPrice": 38719000}, {"date": "2023-07-30", "amount": 100000, "quantity": 0.00263622, "btcPrice": 37933000}, {"date": "2023-08-06", "amount": 100000, "quantity": 0.00259672, "btcPrice": 38510000}, {"date": "2023-08-13", "amount": 100000, "quantity": 0.00254563, "btcPrice": 39283000}, {"date": "2023-08-20", "amount": 100000, "quantity": 0.0027700800000000003, "btcPrice": 36100000}, {"date": "2023-08-27", "amount": 100000, "quantity": 0.00282318, "btcPrice": 35421000}, {"date": "2023-09-03", "amount": 100000, "quantity": 0.00284002, "btcPrice": 35211000}, {"date": "2023-09-10", "amount": 100000, "quantity": 0.00283679, "btcPrice": 35251000}, {"date": "2023-09-17", "amount": 100000, "quantity": 0.0027804, "btcPrice": 35966000}, {"date": "2023-09-24", "amount": 100000, "quantity": 0.00277909, "btcPrice": 35983000}, {"date": "2023-10-01", "amount": 100000, "quantity": 0.00272873, "btcPrice": 36647000}, {"date": "2023-10-08", "amount": 100000, "quantity": 0.00263726, "btcPrice": 37918000}, {"date": "2023-10-15", "amount": 100000, "quantity": 0.00272138, "btcPrice": 36746000}, {"date": "2023-10-22", "amount": 100000, "quantity": 0.00246822, "btcPrice": 40515000}, {"date": "2023-10-29", "amount": 100000, "quantity": 0.00215507, "btcPrice": 46402000}, {"date": "2023-11-05", "amount": 100000, "quantity": 0.00213201, "btcPrice": 46904000}, {"date": "2023-11-12", "amount": 100000, "quantity": 0.00202445, "btcPrice": 49396000}, {"date": "2023-11-19", "amount": 100000, "quantity": 0.0020323900000000002, "btcPrice": 49203000}, {"date": "2023-11-26", "amount": 100000, "quantity": 0.001978, "btcPrice": 50556000}, {"date": "2023-12-03", "amount": 100000, "quantity": 0.00190291, "btcPrice": 52551000}, {"date": "2023-12-10", "amount": 100000, "quantity": 0.00166389, "btcPrice": 60100000}, {"date": "2023-12-17", "amount": 100000, "quantity": 0.00172321, "btcPrice": 58031000}, {"date": "2023-12-24", "amount": 100000, "quantity": 0.00168327, "btcPrice": 59401000}, {"date": "2023-12-31", "amount": 100000, "quantity": 0.00176292, "btcPrice": 56725000}, {"date": "2024-01-07", "amount": 100000, "quantity": 0.00168628, "btcPrice": 59302000}, {"date": "2024-01-14", "amount": 100000, "quantity": 0.00169454, "btcPrice": 59012000}, {"date": "2024-01-21", "amount": 100000, "quantity": 0.00173454, "btcPrice": 57652000}, {"date": "2024-01-28", "amount": 100000, "quantity": 0.00172384, "btcPrice": 58010000}, {"date": "2024-02-04", "amount": 100000, "quantity": 0.00168523, "btcPrice": 59339000}, {"date": "2024-02-11", "amount": 100000, "quantity": 0.00155019, "btcPrice": 64507000}, {"date": "2024-02-18", "amount": 100000, "quantity": 0.00139538, "btcPrice": 71659000}, {"date": "2024-02-25", "amount": 100000, "quantity": 0.0014035, "btcPrice": 71250000}, {"date": "2024-03-03", "amount": 100000, "quantity": 0.0011533, "btcPrice": 86707000}, {"date": "2024-03-10", "amount": 100000, "quantity": 0.00104373, "btcPrice": 95810000}, {"date": "2024-03-17", "amount": 100000, "quantity": 0.00101538, "btcPrice": 98365000}, {"date": "2024-03-24", "amount": 100000, "quantity": 0.00106198, "btcPrice": 94163000}, {"date": "2024-03-31", "amount": 100000, "quantity": 0.00099923, "btcPrice": 100077000}, {"date": "2024-04-07", "amount": 100000, "quantity": 0.00101321, "btcPrice": 98696000}, {"date": "2024-04-14", "amount": 100000, "quantity": 0.00100366, "btcPrice": 99634000}, {"date": "2024-04-21", "amount": 100000, "quantity": 0.00106575, "btcPrice": 93830000}, {"date": "2024-04-28", "amount": 100000, "quantity": 0.0010949, "btcPrice": 91328000}, {"date": "2024-05-05", "amount": 100000, "quantity": 0.00110524, "btcPrice": 90478000}, {"date": "2024-05-12", "amount": 100000, "quantity": 0.00116415, "btcPrice": 85899000}, {"date": "2024-05-19", "amount": 100000, "quantity": 0.00107627, "btcPrice": 92912000}, {"date": "2024-05-26", "amount": 100000, "quantity": 0.00104159, "btcPrice": 96007000}, {"date": "2024-06-02", "amount": 100000, "quantity": 0.00105572, "btcPrice": 94722000}, {"date": "2024-06-09", "amount": 100000, "quantity": 0.00101902, "btcPrice": 98133000}, {"date": "2024-06-16", "amount": 100000, "quantity": 0.00106693, "btcPrice": 93726000}, {"date": "2024-06-23", "amount": 100000, "quantity": 0.00109936, "btcPrice": 90962000}, {"date": "2024-06-30", "amount": 100000, "quantity": 0.00116486, "btcPrice": 85847000}, {"date": "2024-07-07", "amount": 100000, "quantity": 0.001206, "btcPrice": 82917000}, {"date": "2024-07-14", "amount": 100000, "quantity": 0.00121421, "btcPrice": 82358000}, {"date": "2024-07-21", "amount": 100000, "quantity": 0.00106243, "btcPrice": 94123000}, {"date": "2024-07-28", "amount": 100000, "quantity": 0.00104516, "btcPrice": 95670000}, {"date": "2024-08-04", "amount": 100000, "quantity": 0.00116524, "btcPrice": 85818000}, {"date": "2024-08-11", "amount": 100000, "quantity": 0.00116551, "btcPrice": 85795000}, {"date": "2024-08-18", "amount": 100000, "quantity": 0.00120971, "btcPrice": 82700000}, {"date": "2024-08-25", "amount": 100000, "quantity": 0.00116934, "btcPrice": 85556000}, {"date": "2024-09-01", "amount": 100000, "quantity": 0.00124481, "btcPrice": 80337000}, {"date": "2024-09-08", "amount": 100000, "quantity": 0.00136351, "btcPrice": 73258000}, {"date": "2024-09-15", "amount": 100000, "quantity": 0.00124082, "btcPrice": 80606000}, {"date": "2024-09-22", "amount": 100000, "quantity": 0.00118586, "btcPrice": 84332000}, {"date": "2024-09-29", "amount": 100000, "quantity": 0.00115643, "btcPrice": 86465000}, {"date": "2024-10-06", "amount": 100000, "quantity": 0.00119126, "btcPrice": 83951000}, {"date": "2024-10-13", "amount": 100000, "quantity": 0.00117565, "btcPrice": 85043000}, {"date": "2024-10-20", "amount": 100000, "quantity": 0.00107096, "btcPrice": 93380000}, {"date": "2024-10-27", "amount": 100000, "quantity": 0.00106417, "btcPrice": 93990000}, {"date": "2024-11-03", "amount": 100000, "quantity": 0.0010271, "btcPrice": 97318000}, {"date": "2024-11-10", "amount": 100000, "quantity": 0.00094205, "btcPrice": 106155000}, {"date": "2024-11-17", "amount": 100000, "quantity": 0.00078913, "btcPrice": 126768000}, {"date": "2024-11-24", "amount": 100000, "quantity": 0.00073557, "btcPrice": 136000000}, {"date": "2024-12-01", "amount": 100000, "quantity": 0.00074664, "btcPrice": 133949000}, {"date": "2024-12-08", "amount": 100000, "quantity": 0.00072018, "btcPrice": 138887000}, {"date": "2024-12-15", "amount": 100000, "quantity": 0.00068578, "btcPrice": 145817000}, {"date": "2024-12-22", "amount": 100000, "quantity": 0.00067763, "btcPrice": 147619000}, {"date": "2024-12-29", "amount": 100000, "quantity": 0.00070147, "btcPrice": 142558000}, {"date": "2025-01-05", "amount": 100000, "quantity": 0.0006894, "btcPrice": 145093000}, {"date": "2025-01-12", "amount": 100000, "quantity": 0.00070631, "btcPrice": 141569000}, {"date": "2025-01-19", "amount": 100000, "quantity": 0.00064176, "btcPrice": 155862000}, {"date": "2025-01-26", "amount": 100000, "quantity": 0.00063631, "btcPrice": 157225000}, {"date": "2025-02-02", "amount": 100000, "quantity": 0.00063897, "btcPrice": 156499000}, {"date": "2025-02-09", "amount": 100000, "quantity": 0.00067286, "btcPrice": 148680000}, {"date": "2025-02-16", "amount": 100000, "quantity": 0.00067817, "btcPrice": 147476000}, {"date": "2025-02-23", "amount": 100000, "quantity": 0.00070243, "btcPrice": 142399000}, {"date": "2025-03-02", "amount": 100000, "quantity": 0.00077897, "btcPrice": 128380000}, {"date": "2025-03-09", "amount": 100000, "quantity": 0.00077623, "btcPrice": 128950000}, {"date": "2025-03-16", "amount": 100000, "quantity": 0.00080576, "btcPrice": 124070000}, {"date": "2025-03-23", "amount": 100000, "quantity": 0.00080383, "btcPrice": 124425000}, {"date": "2025-03-30", "amount": 100000, "quantity": 0.0008117, "btcPrice": 123206000}, {"date": "2025-04-06", "amount": 100000, "quantity": 0.00081263, "btcPrice": 123079000}, {"date": "2025-04-13", "amount": 100000, "quantity": 0.00080837, "btcPrice": 123684000}, {"date": "2025-04-20", "amount": 100000, "quantity": 0.00081322, "btcPrice": 123029000}, {"date": "2025-04-27", "amount": 100000, "quantity": 0.00073078, "btcPrice": 136883000}, {"date": "2025-05-04", "amount": 100000, "quantity": 0.00072454, "btcPrice": 138079000}, {"date": "2025-05-11", "amount": 100000, "quantity": 0.00069475, "btcPrice": 143919000}, {"date": "2025-05-18", "amount": 100000, "quantity": 0.00068164, "btcPrice": 146721000}, {"date": "2025-05-25", "amount": 100000, "quantity": 0.00066202, "btcPrice": 151082000}, {"date": "2025-06-01", "amount": 100000, "quantity": 0.00067629, "btcPrice": 147796000}, {"date": "2025-06-08", "amount": 100000, "quantity": 0.00068108, "btcPrice": 146860000}, {"date": "2025-06-15", "amount": 100000, "quantity": 0.00068234, "btcPrice": 146544000}, {"date": "2025-06-22", "amount": 100000, "quantity": 0.00070376, "btcPrice": 142018000}, {"date": "2025-06-29", "amount": 100000, "quantity": 0.00067917, "btcPrice": 147233000}, {"date": "2025-07-06", "amount": 100000, "quantity": 0.00067464, "btcPrice": 148250000}, {"date": "2025-07-13", "amount": 100000, "quantity": 0.00062568, "btcPrice": 159819000}, {"date": "2025-07-20", "amount": 100000, "quantity": 0.00061904, "btcPrice": 161533000}, {"date": "2025-07-27", "amount": 100000, "quantity": 0.00062147, "btcPrice": 160887000}, {"date": "2025-08-03", "amount": 100000, "quantity": 0.00063225, "btcPrice": 158158000}, {"date": "2025-08-10", "amount": 100000, "quantity": 0.0006244, "btcPrice": 160178000}, {"date": "2025-08-17", "amount": 100000, "quantity": 0.00061312, "btcPrice": 163082000}, {"date": "2025-08-24", "amount": 100000, "quantity": 0.00062648, "btcPrice": 159648000}, {"date": "2025-08-31", "amount": 100000, "quantity": 0.00066024, "btcPrice": 151474000}, {"date": "2025-09-07", "amount": 100000, "quantity": 0.00064808, "btcPrice": 154310000}, {"date": "2025-09-14", "amount": 100000, "quantity": 0.00062301, "btcPrice": 160541000}, {"date": "2025-09-21", "amount": 100000, "quantity": 0.00061596, "btcPrice": 162363000}, {"date": "2025-09-28", "amount": 100000, "quantity": 0.00063439, "btcPrice": 157632000}, {"date": "2025-10-05", "amount": 100000, "quantity": 0.00057189, "btcPrice": 174849000}, {"date": "2025-10-12", "amount": 100000, "quantity": 0.00058656, "btcPrice": 170511000}, {"date": "2025-10-19", "amount": 100000, "quantity": 0.00061126, "btcPrice": 163588000}, {"date": "2025-10-26", "amount": 100000, "quantity": 0.00060012, "btcPrice": 166630000}, {"date": "2025-11-02", "amount": 100000, "quantity": 0.00060944, "btcPrice": 164090000}, {"date": "2025-11-09", "amount": 100000, "quantity": 0.00065424, "btcPrice": 152900000}, {"date": "2025-11-16", "amount": 100000, "quantity": 0.00069279, "btcPrice": 144380000}, {"date": "2025-11-23", "amount": 100000, "quantity": 0.000783, "btcPrice": 127780000}, {"date": "2025-11-30", "amount": 100000, "quantity": 0.00073519, "btcPrice": 136072000}, {"date": "2025-12-07", "amount": 100000, "quantity": 0.00074777, "btcPrice": 133581000}, {"date": "2025-12-14", "amount": 100000, "quantity": 0.0007429, "btcPrice": 134674000}, {"date": "2025-12-21", "amount": 100000, "quantity": 0.00076016, "btcPrice": 131595000}, {"date": "2025-12-28", "amount": 100000, "quantity": 0.00078071, "btcPrice": 128114000}, {"date": "2026-01-04", "amount": 100000, "quantity": 0.00076332, "btcPrice": 131007000}, {"date": "2026-01-11", "amount": 100000, "quantity": 0.0007492, "btcPrice": 133538000}, {"date": "2026-01-18", "amount": 100000, "quantity": 0.00071076, "btcPrice": 140621000}, {"date": "2026-01-25", "amount": 100000, "quantity": 0.00075833, "btcPrice": 131922000}, {"date": "2026-02-01", "amount": 100000, "quantity": 0.00085927, "btcPrice": 116362000}, {"date": "2026-02-08", "amount": 100000, "quantity": 0.0009752, "btcPrice": 102422000}, {"date": "2026-02-15", "amount": 100000, "quantity": 0.00097126, "btcPrice": 102976000}, {"date": "2026-02-22", "amount": 100000, "quantity": 0.00100023, "btcPrice": 99937000}, {"date": "2026-03-01", "amount": 100000, "quantity": 0.00102116, "btcPrice": 97918000}, {"date": "2026-03-08", "amount": 100000, "quantity": 0.00100463, "btcPrice": 99641000}];
+const ORIGINAL_ROWS = [{"date": "2021-07-18", "amount": 100000, "btcPrice": 37640000, "quantity": 0.00265512}, {"date": "2021-07-25", "amount": 100000, "btcPrice": 39934000, "quantity": 0.00250475}, {"date": "2021-08-01", "amount": 100000, "btcPrice": 48325000, "quantity": 0.00206932}, {"date": "2021-08-08", "amount": 100000, "btcPrice": 50237000, "quantity": 0.00199612}, {"date": "2021-08-15", "amount": 100000, "btcPrice": 54285000, "quantity": 0.00184212}, {"date": "2021-08-22", "amount": 100000, "btcPrice": 57968000, "quantity": 0.00172508}, {"date": "2021-08-29", "amount": 100000, "btcPrice": 57277000, "quantity": 0.00174593}, {"date": "2021-09-05", "amount": 100000, "btcPrice": 57834000, "quantity": 0.00172908}, {"date": "2021-09-12", "amount": 100000, "btcPrice": 55051000, "quantity": 0.00181649}, {"date": "2021-09-19", "amount": 100000, "btcPrice": 58558000, "quantity": 0.0017077}, {"date": "2021-09-26", "amount": 100000, "btcPrice": 52370000, "quantity": 0.00190927}, {"date": "2021-10-03", "amount": 100000, "btcPrice": 58375000, "quantity": 0.00171306}, {"date": "2021-10-10", "amount": 100000, "btcPrice": 66680000, "quantity": 0.00149965}, {"date": "2021-10-17", "amount": 100000, "btcPrice": 74859000, "quantity": 0.00133584}, {"date": "2021-10-24", "amount": 100000, "btcPrice": 75043000, "quantity": 0.00133155}, {"date": "2021-10-31", "amount": 100000, "btcPrice": 73325000, "quantity": 0.00136245}, {"date": "2021-11-07", "amount": 100000, "btcPrice": 74636000, "quantity": 0.00133983}, {"date": "2021-11-14", "amount": 100000, "btcPrice": 77737000, "quantity": 0.00128638}, {"date": "2021-11-21", "amount": 100000, "btcPrice": 73745000, "quantity": 0.00135602}, {"date": "2021-11-28", "amount": 100000, "btcPrice": 69725000, "quantity": 0.00143725}, {"date": "2021-12-05", "amount": 100000, "btcPrice": 61605000, "quantity": 0.00162324}, {"date": "2021-12-12", "amount": 100000, "btcPrice": 60999000, "quantity": 0.001638}, {"date": "2021-12-18", "amount": 100000, "btcPrice": 58264000, "quantity": 0.00171632}, {"date": "2021-12-26", "amount": 100000, "btcPrice": 61249000, "quantity": 0.00163267}, {"date": "2022-01-02", "amount": 100000, "btcPrice": 57800000, "quantity": 0.0017301}, {"date": "2022-01-09", "amount": 100000, "btcPrice": 52100000, "quantity": 0.00191772}, {"date": "2022-01-16", "amount": 100000, "btcPrice": 52306000, "quantity": 0.00191}, {"date": "2022-01-23", "amount": 100000, "btcPrice": 43298000, "quantity": 0.00230861}, {"date": "2022-01-30", "amount": 100000, "btcPrice": 47325000, "quantity": 0.00211304}, {"date": "2022-02-06", "amount": 100000, "btcPrice": 51000000, "quantity": 0.00196078}, {"date": "2022-02-13", "amount": 100000, "btcPrice": 51558000, "quantity": 0.00193956}, {"date": "2022-02-20", "amount": 100000, "btcPrice": 48948000, "quantity": 0.00204214}, {"date": "2022-02-27", "amount": 100000, "btcPrice": 47985000, "quantity": 0.00208398}, {"date": "2022-03-06", "amount": 100000, "btcPrice": 48733000, "quantity": 0.00205178}, {"date": "2022-03-13", "amount": 100000, "btcPrice": 48736000, "quantity": 0.00205187}, {"date": "2022-03-20", "amount": 100000, "btcPrice": 51122000, "quantity": 0.0019561}, {"date": "2022-03-27", "amount": 100000, "btcPrice": 53812000, "quantity": 0.00185832}, {"date": "2022-04-03", "amount": 100000, "btcPrice": 56417000, "quantity": 0.00177251}, {"date": "2022-04-10", "amount": 100000, "btcPrice": 53169000, "quantity": 0.00188075}, {"date": "2022-04-17", "amount": 100000, "btcPrice": 50713000, "quantity": 0.00212106}, {"date": "2022-04-24", "amount": 100000, "btcPrice": 50218000, "quantity": 0.00199131}, {"date": "2022-05-01", "amount": 100000, "btcPrice": 49910000, "quantity": 0.0020036}, {"date": "2022-05-08", "amount": 100000, "btcPrice": 46771000, "quantity": 0.00213807}, {"date": "2022-05-15", "amount": 100000, "btcPrice": 40187000, "quantity": 0.00248836}, {"date": "2022-05-22", "amount": 100000, "btcPrice": 37970000, "quantity": 0.00263365}, {"date": "2022-05-29", "amount": 100000, "btcPrice": 37023000, "quantity": 0.00270102}, {"date": "2022-06-05", "amount": 100000, "btcPrice": 38003000, "quantity": 0.002631}, {"date": "2022-06-12", "amount": 100000, "btcPrice": 37159000, "quantity": 0.00269113}, {"date": "2022-06-19", "amount": 100000, "btcPrice": 24861000, "quantity": 0.00402236}, {"date": "2022-06-26", "amount": 100000, "btcPrice": 27840000, "quantity": 0.0035913}, {"date": "2022-07-03", "amount": 100000, "btcPrice": 25547000, "quantity": 0.00391435}, {"date": "2022-07-10", "amount": 100000, "btcPrice": 28168000, "quantity": 0.00355012}, {"date": "2022-07-17", "amount": 100000, "btcPrice": 27890000, "quantity": 0.00358551}, {"date": "2022-07-24", "amount": 100000, "btcPrice": 29807000, "quantity": 0.0033548}, {"date": "2022-07-31", "amount": 100000, "btcPrice": 31373000, "quantity": 0.0031874}, {"date": "2022-08-07", "amount": 100000, "btcPrice": 30710000, "quantity": 0.00325626}, {"date": "2022-08-14", "amount": 100000, "btcPrice": 32592000, "quantity": 0.00306823}, {"date": "2022-08-21", "amount": 100000, "btcPrice": 29229000, "quantity": 0.00342125}, {"date": "2022-08-28", "amount": 100000, "btcPrice": 27610000, "quantity": 0.00362108}, {"date": "2022-09-04", "amount": 100000, "btcPrice": 27400000, "quantity": 0.00364963}, {"date": "2022-09-11", "amount": 100000, "btcPrice": 29792000, "quantity": 0.0033566}, {"date": "2022-09-18", "amount": 100000, "btcPrice": 28250000, "quantity": 0.00354534}, {"date": "2022-09-25", "amount": 100000, "btcPrice": 27103000, "quantity": 0.00368962}, {"date": "2022-10-02", "amount": 100000, "btcPrice": 27850000, "quantity": 0.00359006}, {"date": "2022-10-09", "amount": 100000, "btcPrice": 27779000, "quantity": 0.00359984}, {"date": "2022-10-16", "amount": 100000, "btcPrice": 27537000, "quantity": 0.00363147}, {"date": "2022-10-23", "amount": 100000, "btcPrice": 27613000, "quantity": 0.00362148}, {"date": "2022-10-30", "amount": 100000, "btcPrice": 29079000, "quantity": 0.0034389}, {"date": "2022-11-06", "amount": 100000, "btcPrice": 29752000, "quantity": 0.00336111}, {"date": "2022-11-13", "amount": 100000, "btcPrice": 23335000, "quantity": 0.0042854}, {"date": "2022-11-20", "amount": 100000, "btcPrice": 23163000, "quantity": 0.00431723}, {"date": "2022-11-27", "amount": 100000, "btcPrice": 22679000, "quantity": 0.00440936}, {"date": "2022-12-04", "amount": 100000, "btcPrice": 22878000, "quantity": 0.00440936}, {"date": "2022-12-11", "amount": 100000, "btcPrice": 22824000, "quantity": 0.00438135}, {"date": "2022-12-18", "amount": 100000, "btcPrice": 22187000, "quantity": 0.00450714}, {"date": "2022-12-25", "amount": 100000, "btcPrice": 21957000, "quantity": 0.00455435}, {"date": "2023-01-01", "amount": 100000, "btcPrice": 21042000, "quantity": 0.00475217}, {"date": "2023-01-08", "amount": 100000, "btcPrice": 21546000, "quantity": 0.00464123}, {"date": "2023-01-15", "amount": 100000, "btcPrice": 26034000, "quantity": 0.00383936}, {"date": "2023-01-22", "amount": 100000, "btcPrice": 28567000, "quantity": 0.00351308}, {"date": "2023-01-29", "amount": 100000, "btcPrice": 29055000, "quantity": 0.00344174}, {"date": "2023-02-05", "amount": 100000, "btcPrice": 29442000, "quantity": 0.0033965}, {"date": "2023-02-12", "amount": 100000, "btcPrice": 28268000, "quantity": 0.00353756}, {"date": "2023-02-19", "amount": 100000, "btcPrice": 31788000, "quantity": 0.00314594}, {"date": "2023-02-26", "amount": 100000, "btcPrice": 30898000, "quantity": 0.00323645}, {"date": "2023-03-05", "amount": 100000, "btcPrice": 29859000, "quantity": 0.00334907}, {"date": "2023-03-12", "amount": 100000, "btcPrice": 27600000, "quantity": 0.00362328}, {"date": "2023-03-19", "amount": 100000, "btcPrice": 36084000, "quantity": 0.00277131}, {"date": "2023-03-26", "amount": 100000, "btcPrice": 36726000, "quantity": 0.00272116}, {"date": "2023-04-02", "amount": 100000, "btcPrice": 37658000, "quantity": 0.00265547}, {"date": "2023-04-09", "amount": 100000, "btcPrice": 37083000, "quantity": 0.00269665}, {"date": "2023-04-16", "amount": 100000, "btcPrice": 39854000, "quantity": 0.00250915}, {"date": "2023-04-23", "amount": 100000, "btcPrice": 36856000, "quantity": 0.00271326}, {"date": "2023-04-30", "amount": 100000, "btcPrice": 38970000, "quantity": 0.00256601}, {"date": "2023-05-07", "amount": 100000, "btcPrice": 38570000, "quantity": 0.00259268}, {"date": "2023-05-14", "amount": 100000, "btcPrice": 36538000, "quantity": 0.0027368}, {"date": "2023-05-21", "amount": 100000, "btcPrice": 36370000, "quantity": 0.00274954}, {"date": "2023-05-28", "amount": 100000, "btcPrice": 35775000, "quantity": 0.00279524}, {"date": "2023-06-04", "amount": 100000, "btcPrice": 35775000, "quantity": 0.00279524}, {"date": "2023-06-11", "amount": 100000, "btcPrice": 34469000, "quantity": 0.00290107}, {"date": "2023-06-18", "amount": 100000, "btcPrice": 34846000, "quantity": 0.00286976}, {"date": "2023-06-25", "amount": 100000, "btcPrice": 40694000, "quantity": 0.00245736}, {"date": "2023-07-02", "amount": 100000, "btcPrice": 40784000, "quantity": 0.00245182}, {"date": "2023-07-09", "amount": 100000, "btcPrice": 40150000, "quantity": 0.00249066}, {"date": "2023-07-16", "amount": 100000, "btcPrice": 38939000, "quantity": 0.00256811}, {"date": "2023-07-23", "amount": 100000, "btcPrice": 38719000, "quantity": 0.00258271}, {"date": "2023-07-30", "amount": 100000, "btcPrice": 37933000, "quantity": 0.00263622}, {"date": "2023-08-06", "amount": 100000, "btcPrice": 38510000, "quantity": 0.00259672}, {"date": "2023-08-13", "amount": 100000, "btcPrice": 39283000, "quantity": 0.00254563}, {"date": "2023-08-20", "amount": 100000, "btcPrice": 36100000, "quantity": 0.00277008}, {"date": "2023-08-27", "amount": 100000, "btcPrice": 35421000, "quantity": 0.00282318}, {"date": "2023-09-03", "amount": 100000, "btcPrice": 35211000, "quantity": 0.00284002}, {"date": "2023-09-10", "amount": 100000, "btcPrice": 35251000, "quantity": 0.00283679}, {"date": "2023-09-17", "amount": 100000, "btcPrice": 35966000, "quantity": 0.0027804}, {"date": "2023-09-24", "amount": 100000, "btcPrice": 35983000, "quantity": 0.00277909}, {"date": "2023-10-01", "amount": 100000, "btcPrice": 36647000, "quantity": 0.00272873}, {"date": "2023-10-08", "amount": 100000, "btcPrice": 37918000, "quantity": 0.00263726}, {"date": "2023-10-15", "amount": 100000, "btcPrice": 36746000, "quantity": 0.00272138}, {"date": "2023-10-22", "amount": 100000, "btcPrice": 40515000, "quantity": 0.00246822}, {"date": "2023-10-29", "amount": 100000, "btcPrice": 46402000, "quantity": 0.00215507}, {"date": "2023-11-05", "amount": 100000, "btcPrice": 46904000, "quantity": 0.00213201}, {"date": "2023-11-12", "amount": 100000, "btcPrice": 49396000, "quantity": 0.00202445}, {"date": "2023-11-19", "amount": 100000, "btcPrice": 49203000, "quantity": 0.00203239}, {"date": "2023-11-26", "amount": 100000, "btcPrice": 50556000, "quantity": 0.001978}, {"date": "2023-12-03", "amount": 100000, "btcPrice": 52551000, "quantity": 0.00190291}, {"date": "2023-12-10", "amount": 100000, "btcPrice": 60100000, "quantity": 0.00166389}, {"date": "2023-12-17", "amount": 100000, "btcPrice": 58031000, "quantity": 0.00172321}, {"date": "2023-12-24", "amount": 100000, "btcPrice": 59401000, "quantity": 0.00168327}, {"date": "2023-12-31", "amount": 100000, "btcPrice": 56725000, "quantity": 0.00176292}, {"date": "2024-01-07", "amount": 100000, "btcPrice": 59302000, "quantity": 0.00168628}, {"date": "2024-01-14", "amount": 100000, "btcPrice": 59012000, "quantity": 0.00169454}, {"date": "2024-01-21", "amount": 100000, "btcPrice": 57652000, "quantity": 0.00173454}, {"date": "2024-01-28", "amount": 100000, "btcPrice": 58010000, "quantity": 0.00172384}, {"date": "2024-02-04", "amount": 100000, "btcPrice": 59339000, "quantity": 0.00168523}, {"date": "2024-02-11", "amount": 100000, "btcPrice": 64507000, "quantity": 0.00155019}, {"date": "2024-02-18", "amount": 100000, "btcPrice": 71659000, "quantity": 0.00139538}, {"date": "2024-02-25", "amount": 100000, "btcPrice": 71250000, "quantity": 0.0014035}, {"date": "2024-03-03", "amount": 100000, "btcPrice": 86707000, "quantity": 0.0011533}, {"date": "2024-03-10", "amount": 100000, "btcPrice": 95810000, "quantity": 0.00104373}, {"date": "2024-03-17", "amount": 100000, "btcPrice": 98365000, "quantity": 0.00101538}, {"date": "2024-03-24", "amount": 100000, "btcPrice": 94163000, "quantity": 0.00106198}, {"date": "2024-03-31", "amount": 100000, "btcPrice": 100077000, "quantity": 0.00099923}, {"date": "2024-04-07", "amount": 100000, "btcPrice": 98696000, "quantity": 0.00101321}, {"date": "2024-04-14", "amount": 100000, "btcPrice": 99634000, "quantity": 0.00100366}, {"date": "2024-04-21", "amount": 100000, "btcPrice": 93830000, "quantity": 0.00106575}, {"date": "2024-04-28", "amount": 100000, "btcPrice": 91328000, "quantity": 0.0010949}, {"date": "2024-05-05", "amount": 100000, "btcPrice": 90478000, "quantity": 0.00110524}, {"date": "2024-05-12", "amount": 100000, "btcPrice": 85899000, "quantity": 0.00116415}, {"date": "2024-05-19", "amount": 100000, "btcPrice": 92912000, "quantity": 0.00107627}, {"date": "2024-05-26", "amount": 100000, "btcPrice": 96007000, "quantity": 0.00104159}, {"date": "2024-06-02", "amount": 100000, "btcPrice": 94722000, "quantity": 0.00105572}, {"date": "2024-06-09", "amount": 100000, "btcPrice": 98133000, "quantity": 0.00101902}, {"date": "2024-06-16", "amount": 100000, "btcPrice": 93726000, "quantity": 0.00106693}, {"date": "2024-06-23", "amount": 100000, "btcPrice": 90962000, "quantity": 0.00109936}, {"date": "2024-06-30", "amount": 100000, "btcPrice": 85847000, "quantity": 0.00116486}, {"date": "2024-07-07", "amount": 100000, "btcPrice": 82917000, "quantity": 0.001206}, {"date": "2024-07-14", "amount": 100000, "btcPrice": 82358000, "quantity": 0.00121421}, {"date": "2024-07-21", "amount": 100000, "btcPrice": 94123000, "quantity": 0.00106243}, {"date": "2024-07-28", "amount": 100000, "btcPrice": 95670000, "quantity": 0.00104516}, {"date": "2024-08-04", "amount": 100000, "btcPrice": 85818000, "quantity": 0.00116524}, {"date": "2024-08-11", "amount": 100000, "btcPrice": 85795000, "quantity": 0.00116551}, {"date": "2024-08-18", "amount": 100000, "btcPrice": 82700000, "quantity": 0.00120971}, {"date": "2024-08-25", "amount": 100000, "btcPrice": 85556000, "quantity": 0.00116934}, {"date": "2024-09-01", "amount": 100000, "btcPrice": 80337000, "quantity": 0.00124481}, {"date": "2024-09-08", "amount": 100000, "btcPrice": 73258000, "quantity": 0.00136351}, {"date": "2024-09-15", "amount": 100000, "btcPrice": 80606000, "quantity": 0.00124082}, {"date": "2024-09-22", "amount": 100000, "btcPrice": 84332000, "quantity": 0.00118586}, {"date": "2024-09-29", "amount": 100000, "btcPrice": 86465000, "quantity": 0.00115643}, {"date": "2024-10-06", "amount": 100000, "btcPrice": 83951000, "quantity": 0.00119126}, {"date": "2024-10-13", "amount": 100000, "btcPrice": 85043000, "quantity": 0.00117565}, {"date": "2024-10-20", "amount": 100000, "btcPrice": 93380000, "quantity": 0.00107096}, {"date": "2024-10-27", "amount": 100000, "btcPrice": 93990000, "quantity": 0.00106417}, {"date": "2024-11-03", "amount": 100000, "btcPrice": 97318000, "quantity": 0.0010271}, {"date": "2024-11-10", "amount": 100000, "btcPrice": 106155000, "quantity": 0.00094205}, {"date": "2024-11-17", "amount": 100000, "btcPrice": 126768000, "quantity": 0.00078913}, {"date": "2024-11-24", "amount": 100000, "btcPrice": 136000000, "quantity": 0.00073557}, {"date": "2024-12-01", "amount": 100000, "btcPrice": 133949000, "quantity": 0.00074664}, {"date": "2024-12-08", "amount": 100000, "btcPrice": 138887000, "quantity": 0.00072018}, {"date": "2024-12-15", "amount": 100000, "btcPrice": 145817000, "quantity": 0.00068578}, {"date": "2024-12-22", "amount": 100000, "btcPrice": 147619000, "quantity": 0.00067763}, {"date": "2024-12-29", "amount": 100000, "btcPrice": 142558000, "quantity": 0.00070147}, {"date": "2025-01-05", "amount": 100000, "btcPrice": 145093000, "quantity": 0.0006894}, {"date": "2025-01-12", "amount": 100000, "btcPrice": 141569000, "quantity": 0.00070631}, {"date": "2025-01-19", "amount": 100000, "btcPrice": 155862000, "quantity": 0.00064176}, {"date": "2025-01-26", "amount": 100000, "btcPrice": 157225000, "quantity": 0.00063631}, {"date": "2025-02-02", "amount": 100000, "btcPrice": 156499000, "quantity": 0.00063897}, {"date": "2025-02-09", "amount": 100000, "btcPrice": 148680000, "quantity": 0.00067286}, {"date": "2025-02-16", "amount": 100000, "btcPrice": 147476000, "quantity": 0.00067817}, {"date": "2025-02-23", "amount": 100000, "btcPrice": 142399000, "quantity": 0.00070243}, {"date": "2025-03-02", "amount": 100000, "btcPrice": 128380000, "quantity": 0.00077897}, {"date": "2025-03-09", "amount": 100000, "btcPrice": 128950000, "quantity": 0.00077623}, {"date": "2025-03-16", "amount": 100000, "btcPrice": 124070000, "quantity": 0.00080576}, {"date": "2025-03-23", "amount": 100000, "btcPrice": 124425000, "quantity": 0.00080383}, {"date": "2025-03-30", "amount": 100000, "btcPrice": 123206000, "quantity": 0.0008117}, {"date": "2025-04-06", "amount": 100000, "btcPrice": 123079000, "quantity": 0.00081263}, {"date": "2025-04-13", "amount": 100000, "btcPrice": 123684000, "quantity": 0.00080837}, {"date": "2025-04-20", "amount": 100000, "btcPrice": 123029000, "quantity": 0.00081322}, {"date": "2025-04-27", "amount": 100000, "btcPrice": 136883000, "quantity": 0.00073078}, {"date": "2025-05-04", "amount": 100000, "btcPrice": 138079000, "quantity": 0.00072454}, {"date": "2025-05-11", "amount": 100000, "btcPrice": 143919000, "quantity": 0.00069475}, {"date": "2025-05-18", "amount": 100000, "btcPrice": 146721000, "quantity": 0.00068164}, {"date": "2025-05-25", "amount": 100000, "btcPrice": 151082000, "quantity": 0.00066202}, {"date": "2025-06-01", "amount": 100000, "btcPrice": 147796000, "quantity": 0.00067629}, {"date": "2025-06-08", "amount": 100000, "btcPrice": 146860000, "quantity": 0.00068108}, {"date": "2025-06-15", "amount": 100000, "btcPrice": 146544000, "quantity": 0.00068234}, {"date": "2025-06-22", "amount": 100000, "btcPrice": 142018000, "quantity": 0.00070376}, {"date": "2025-06-29", "amount": 100000, "btcPrice": 147233000, "quantity": 0.00067917}, {"date": "2025-07-06", "amount": 100000, "btcPrice": 148250000, "quantity": 0.00067464}, {"date": "2025-07-13", "amount": 100000, "btcPrice": 159819000, "quantity": 0.00062568}, {"date": "2025-07-20", "amount": 100000, "btcPrice": 161533000, "quantity": 0.00061904}, {"date": "2025-07-27", "amount": 100000, "btcPrice": 160887000, "quantity": 0.00062147}, {"date": "2025-08-03", "amount": 100000, "btcPrice": 158158000, "quantity": 0.00063225}, {"date": "2025-08-10", "amount": 100000, "btcPrice": 160178000, "quantity": 0.0006244}, {"date": "2025-08-17", "amount": 100000, "btcPrice": 163082000, "quantity": 0.00061312}, {"date": "2025-08-24", "amount": 100000, "btcPrice": 159648000, "quantity": 0.00062648}, {"date": "2025-08-31", "amount": 100000, "btcPrice": 151474000, "quantity": 0.00066024}, {"date": "2025-09-07", "amount": 100000, "btcPrice": 154310000, "quantity": 0.00064808}, {"date": "2025-09-14", "amount": 100000, "btcPrice": 160541000, "quantity": 0.00062301}, {"date": "2025-09-21", "amount": 100000, "btcPrice": 162363000, "quantity": 0.00061596}, {"date": "2025-09-28", "amount": 100000, "btcPrice": 157632000, "quantity": 0.00063439}, {"date": "2025-10-05", "amount": 100000, "btcPrice": 174849000, "quantity": 0.00057189}, {"date": "2025-10-12", "amount": 100000, "btcPrice": 170511000, "quantity": 0.00058656}, {"date": "2025-10-19", "amount": 100000, "btcPrice": 163588000, "quantity": 0.00061126}, {"date": "2025-10-26", "amount": 100000, "btcPrice": 166630000, "quantity": 0.00060012}, {"date": "2025-11-02", "amount": 100000, "btcPrice": 164090000, "quantity": 0.00060944}, {"date": "2025-11-09", "amount": 100000, "btcPrice": 152900000, "quantity": 0.00065424}, {"date": "2025-11-16", "amount": 100000, "btcPrice": 144380000, "quantity": 0.00069279}, {"date": "2025-11-23", "amount": 100000, "btcPrice": 127780000, "quantity": 0.000783}, {"date": "2025-11-30", "amount": 100000, "btcPrice": 136072000, "quantity": 0.00073519}, {"date": "2025-12-07", "amount": 100000, "btcPrice": 133581000, "quantity": 0.00074777}, {"date": "2025-12-14", "amount": 100000, "btcPrice": 134674000, "quantity": 0.0007429}, {"date": "2025-12-21", "amount": 100000, "btcPrice": 131595000, "quantity": 0.00076016}, {"date": "2025-12-28", "amount": 100000, "btcPrice": 128114000, "quantity": 0.00078071}, {"date": "2026-01-04", "amount": 100000, "btcPrice": 131007000, "quantity": 0.00076332}, {"date": "2026-01-11", "amount": 100000, "btcPrice": 133538000, "quantity": 0.0007492}, {"date": "2026-01-18", "amount": 100000, "btcPrice": 140621000, "quantity": 0.00071076}, {"date": "2026-01-25", "amount": 100000, "btcPrice": 131922000, "quantity": 0.00075833}, {"date": "2026-02-01", "amount": 100000, "btcPrice": 116362000, "quantity": 0.00085927}, {"date": "2026-02-08", "amount": 100000, "btcPrice": 102422000, "quantity": 0.0009752}, {"date": "2026-02-15", "amount": 100000, "btcPrice": 102976000, "quantity": 0.00097126}, {"date": "2026-02-22", "amount": 100000, "btcPrice": 99937000, "quantity": 0.00100023}, {"date": "2026-03-01", "amount": 100000, "btcPrice": 97918000, "quantity": 0.00102116}, {"date": "2026-03-08", "amount": 100000, "btcPrice": 99641000, "quantity": 0.00100463}, {"date": "2026-03-15", "amount": 100000, "btcPrice": 104800000, "quantity": 0.00095522}, {"date": "2026-03-22", "amount": 100000, "btcPrice": 105405000, "quantity": 0.00094872}, {"date": "2026-03-29", "amount": 100000, "btcPrice": 101281000, "quantity": 0.00098772}, {"date": "2026-04-05", "amount": 100000, "btcPrice": 102163000, "quantity": 0.00097846}, {"date": "2026-04-12", "amount": 100000, "btcPrice": 108841000, "quantity": 0.00091877}, {"date": "2026-04-19", "amount": 100000, "btcPrice": 112537000, "quantity": 0.0008886}, {"date": "2026-04-26", "amount": 100000, "btcPrice": 115647000, "quantity": 0.00086487}, {"date": "2026-05-03", "amount": 100000, "btcPrice": 116718000, "quantity": 0.00085668}, {"date": "2026-05-10", "amount": 100000, "btcPrice": 119028000, "quantity": 0.0008402}, {"date": "2026-05-17", "amount": 100000, "btcPrice": 116710000, "quantity": 0.00085681}, {"date": "2026-05-24", "amount": 100000, "btcPrice": 114595000, "quantity": 0.00087315}, {"date": "2026-05-31", "amount": 100000, "btcPrice": 109557000, "quantity": 0.00091328}, {"date": "2026-06-07", "amount": 100000, "btcPrice": 92260000, "quantity": 0.00108481}, {"date": "2026-06-14", "amount": 100000, "btcPrice": 97522000, "quantity": 0.00102569}, {"date": "2026-06-21", "amount": 100000, "btcPrice": 97143000, "quantity": 0.00102952}, {"date": "2026-06-28", "amount": 100000, "btcPrice": 91500000, "quantity": 0.00109311}, {"date": "2026-07-05", "amount": 100000, "btcPrice": 95251000, "quantity": 0.00104917}, {"date": "2026-07-12", "amount": 100000, "btcPrice": 95700000, "quantity": 0.00104511}, {"date": "2026-07-19", "amount": 100000, "btcPrice": 95580000, "quantity": 0.00104675}, {"date": "2026-07-26", "amount": 100000, "btcPrice": 94298000, "quantity": 0.00106068}, {"date": "2026-08-02", "amount": 100000, "btcPrice": 90553000, "quantity": 0.00110432}, {"date": "2026-08-09", "amount": 100000, "btcPrice": 91336000, "quantity": 0.00109506}, {"date": "2026-08-16", "amount": 100000, "btcPrice": 89288000, "quantity": 0.00111996}, {"date": "2026-08-23", "amount": 100000, "btcPrice": 105593000, "quantity": 0.00094747}, {"date": "2026-08-30", "amount": 100000, "btcPrice": 108790000, "quantity": 0.00091928}, {"date": "2026-09-06", "amount": 100000, "btcPrice": 108915000, "quantity": 0.00091804}, {"date": "2026-09-13", "amount": 100000, "btcPrice": 105116000, "quantity": 0.00095175}, {"date": "2026-09-20", "amount": 100000, "btcPrice": 110986000, "quantity": 0.00090139}, {"date": "2026-09-27", "amount": 100000, "btcPrice": 114662000, "quantity": 0.00087217}, {"date": "2026-10-04", "amount": 100000, "btcPrice": 115271000, "quantity": 0.00086776}, {"date": "2026-10-11", "amount": 100000, "btcPrice": 113173000, "quantity": 0.00088358}, {"date": "2026-10-18", "amount": 100000, "btcPrice": 110119000, "quantity": 0.00090853}, {"date": "2026-10-25", "amount": 100000, "btcPrice": 108220000, "quantity": 0.00092404}, {"date": "2026-11-01", "amount": 100000, "btcPrice": 104451000, "quantity": 0.00095728}, {"date": "2026-11-08", "amount": 100000, "btcPrice": 103520000, "quantity": 0.0009661}, {"date": "2026-11-15", "amount": 100000, "btcPrice": 88034000, "quantity": 0.00113364}, {"date": "2026-11-22", "amount": 100000, "btcPrice": 82383000, "quantity": 0.00121357}, {"date": "2026-11-29", "amount": 100000, "btcPrice": 80791000, "quantity": 0.00123745}];
 
+/* ===== 로컬 날짜 헬퍼 (toISOString은 UTC로 바뀌어 하루 밀리므로 사용 금지) ===== */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseYmd = str => { const [y,m,d] = String(str).slice(0,10).split('-').map(Number); return new Date(y, m-1, d); };
+// 기준일 '다음' 일요일 (기준일이 일요일이면 +7일)
+function nextSundayAfter(base) { const d = new Date(base.getFullYear(), base.getMonth(), base.getDate()); do { d.setDate(d.getDate()+1); } while (d.getDay() !== 0); return d; }
+// 오늘 포함 가장 가까운 지난/당일 일요일
+function recentSunday(base) { const d = new Date(base.getFullYear(), base.getMonth(), base.getDate()); d.setDate(d.getDate() - d.getDay()); return d; }
+/* ===== 숫자 입력 헬퍼: 천 단위 콤마 / sats ===== */
+const parseNum = v => { const n = Number(String(v == null ? '' : v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+const fmtInt = n => (n === '' || n == null || !isFinite(Number(n))) ? '' : Math.round(Number(n)).toLocaleString('en-US');
+const btcToSats = b => Math.round(Number(b) * 1e8);
+const satsToBtc = x => Math.round(Number(x)) / 1e8;
+function fmtLive(el) {
+  const pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+  const digitsBefore = el.value.slice(0, pos).replace(/\D/g, '').length;
+  const digits = el.value.replace(/\D/g, '');
+  el.value = digits ? Number(digits).toLocaleString('en-US') : '';
+  let c = 0, i = 0;
+  for (; i < el.value.length && c < digitsBefore; i++) if (/\d/.test(el.value[i])) c++;
+  try { el.setSelectionRange(i, i); } catch (e) {}
+}
+// 12345678 → "1,234만 5,678원"
+function krwWords(n) {
+  n = Math.round(Number(n) || 0); if (n <= 0) return '';
+  const eok = Math.floor(n / 1e8), man = Math.floor((n % 1e8) / 1e4), rest = n % 1e4;
+  const parts = [];
+  if (eok) parts.push(eok.toLocaleString('en-US') + '억');
+  if (man) parts.push(man.toLocaleString('en-US') + '만');
+  if (rest) parts.push(rest.toLocaleString('en-US'));
+  return parts.join(' ').replace(/(억|만)$/, '$1원').replace(/(\d)$/, '$1원');
+}
 const STORAGE_KEY = 'btc_saving_dashboard_exact_qty_v1';
 const won = n => '₩' + Math.round(Number(n||0)).toLocaleString('ko-KR');
 const btcFmt = n => Number(n||0).toFixed(8) + ' BTC';
@@ -1011,6 +1754,9 @@ let _chartRangeYears = 0;   // 0=전체
 let _currentPage = 1;
 const PAGE_SIZE = 50;
 let _pendingDelIdx = -1;
+let _editBuffer = {};  // { "rowIdx:field": value } 임시 편집 버퍼
+const AUTOBK_KEY = STORAGE_KEY + '_autobackup_on';
+let _autoBackupOn = false;
 
 function showStatus(msg, isGood=true) {
   const el = document.getElementById('saveStatus');
@@ -1054,9 +1800,9 @@ function persist() {
   } catch(e) {
     // QuotaExceededError: localStorage 용량 초과
     if (e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22)) {
-      showStatus('⚠️ 저장 공간이 부족합니다. 전체 백업 후 브라우저 캐시를 정리해 주세요.', false);
+      showStatus('저장 공간이 부족합니다. JSON 저장으로 기록을 보관한 뒤 브라우저 캐시를 정리해 주세요.', false);
     } else {
-      showStatus('⚠️ 자동 저장에 실패했습니다. 전체 백업을 권장합니다.', false);
+      showStatus('자동 저장에 실패했습니다. JSON 저장을 권장합니다.', false);
     }
     console.error('persist() 실패:', e);
   }
@@ -1146,15 +1892,22 @@ function render() {
   renderChart(computed, _chartRangeYears);
   renderTable(computed);
   renderYearSummary(computed);
+  try { renderInsights(computed); } catch(e) { console.warn(e); }
+  try { checkBackupBanner(); } catch(e) { console.warn(e); }
+  try { renderHoldChart(computed); } catch(e) { console.warn(e); }
+  try { renderMonthChart(computed); } catch(e) { console.warn(e); }
+  try { renderAchievements(computed); } catch(e) { console.warn(e); }
   persist();
   updateGoalStats();
+  // 전체 render 후 저장 바 상태 갱신
+  updateSaveEditsBar();
 }
 
 function renderTable(computed) {
   const tbody = document.getElementById('tbody');
   const keyword = searchKeyword.trim();
-  const ordered = computed.slice().reverse();
-  const filtered = keyword ? ordered.filter(r=>r.date.includes(keyword)) : ordered;
+  const filtered = filteredDesc(computed);
+  renderRecFilter(computed, filtered.length);
 
   // 중복 날짜 감지
   const dateCnt = {};
@@ -1177,19 +1930,19 @@ function renderTable(computed) {
     const isDup = dateCnt[r.date] > 1;
     // ⑧ 부동소수점 정규화
     const qtyClean = parseFloat(Number(r.quantity).toFixed(8));
-    return `<tr${isDup?' class="dup-row"':''}>
+    return `<tr data-ri="${ri}"${isDup?' class="dup-row"':''}>
       <td><span class="row-num">${r.round}</span></td>
-      <td>
-        <input class="td-input date-input" type="date" value="${r.date}" onchange="updateRow(${ri},'date',this.value)" />
+      <td data-label="일자">
+        <input class="td-input date-input" type="date" data-field="date" value="${r.date}" oninput="updateRow(${ri},'date',this.value)" />
         ${isDup?'<span class="dup-badge">중복</span>':''}
       </td>
-      <td class="right"><input class="td-input" type="number" value="${Number(r.amount)}" onchange="updateRow(${ri},'amount',this.value)" /></td>
-      <td class="right"><input class="td-input" type="number" value="${Number(r.btcPrice)}" onchange="updateRow(${ri},'btcPrice',this.value)" /></td>
-      <td class="right"><input class="td-input" type="number" step="0.00000001" value="${qtyClean}" onchange="updateRow(${ri},'quantity',this.value)" /></td>
-      <td class="right"><span class="val-chip">${won(r.cumulativeAmount)}</span></td>
-      <td class="right"><span class="val-chip">${btcNum(r.cumulativeQuantity)}</span></td>
-      <td class="right"><span class="val-chip">${won(r.valuation)}</span></td>
-      <td class="right"><span class="${retClass}">${pct(r.returnRate)}</span></td>
+      <td class="right" data-label="금액"><input class="td-input" type="text" inputmode="numeric" data-field="amount" value="${fmtInt(r.amount)}" oninput="fmtLive(this);updateRow(${ri},'amount',this.value)" /></td>
+      <td class="right" data-label="BTC가격"><input class="td-input" type="text" inputmode="numeric" data-field="btcPrice" value="${fmtInt(r.btcPrice)}" oninput="fmtLive(this);updateRow(${ri},'btcPrice',this.value)" /></td>
+      <td class="right" data-label="수량(sats)"><input class="td-input" type="text" inputmode="numeric" data-field="quantity" value="${fmtInt(btcToSats(qtyClean))}" oninput="fmtLive(this);updateRow(${ri},'quantity',this.value)" /></td>
+      <td class="right" data-label="누적금액"><span class="val-chip">${won(r.cumulativeAmount)}</span></td>
+      <td class="right" data-label="누적수량"><span class="val-chip">${btcNum(r.cumulativeQuantity)}</span></td>
+      <td class="right" data-label="평가금액"><span class="val-chip">${won(r.valuation)}</span></td>
+      <td class="right" data-label="수익률"><span class="${retClass}">${pct(r.returnRate)}</span></td>
       <td class="center"><button class="del-btn" title="삭제" onclick="deleteRow(${ri})">✕</button></td>
     </tr>`;
   }).join('');
@@ -1217,7 +1970,7 @@ function renderTable(computed) {
 function goPage(p) {
   const computed = getComputedRows();
   const keyword = searchKeyword.trim();
-  const filtered = keyword ? computed.filter(r=>r.date.includes(keyword)) : computed;
+  const filtered = filteredDesc(computed);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   _currentPage = Math.max(1, Math.min(p, totalPages));
   renderTable(computed);
@@ -1230,7 +1983,7 @@ function renderChart(allRows, rangeYears=0) {
   if (rangeYears > 0) {
     const cutoff = new Date();
     cutoff.setFullYear(cutoff.getFullYear() - rangeYears);
-    const cutStr = cutoff.toISOString().slice(0,10);
+    const cutStr = ymd(cutoff);
     rows = allRows.filter(r => r.date >= cutStr);
   }
   const svg = document.getElementById('chart');
@@ -1250,12 +2003,12 @@ function renderChart(allRows, rangeYears=0) {
   const fmtDate = s => { const d=new Date(s); if(isNaN(d))return String(s).slice(2).replaceAll('-','.'); return `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`; };
   const fmtMonth = s => { const d=new Date(s); if(isNaN(d))return String(s).slice(2,7).replace('-','.'); return `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,'0')}`; };
   let grid='';
-  for(let i=0;i<=ticks;i++){const val=maxY*(i/ticks);const yy=y(val);grid+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#ffffff0d"/><text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="11" font-family="Pretendard,sans-serif" fill="#8892a4">${Math.round(val/10000).toLocaleString('ko-KR')}만</text>`;}
+  for(let i=0;i<=ticks;i++){const val=maxY*(i/ticks);const yy=y(val);grid+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="currentColor" stroke-opacity=".08"/><text class="amt" x="${L-10}" y="${yy+4}" text-anchor="end" font-size="11" font-family="Pretendard,sans-serif" fill="#8892a4">${Math.round(val/10000).toLocaleString('ko-KR')}만</text>`;}
   let monthLines='';let prevMonth='';
-  rows.forEach((r,i)=>{const key=String(r.date).slice(0,7);if(key!==prevMonth){const xx=x(i);monthLines+=`<line x1="${xx}" y1="${T}" x2="${xx}" y2="${H-B}" stroke="#ffffff08" stroke-dasharray="4 3"/><text x="${Math.min(xx+4,W-R-28)}" y="${T+13}" text-anchor="start" font-size="9.5" font-weight="800" font-family="Pretendard,sans-serif" fill="#5d6880">${fmtMonth(r.date)}</text>`;prevMonth=key;}});
+  rows.forEach((r,i)=>{const key=String(r.date).slice(0,7);if(key!==prevMonth){const xx=x(i);monthLines+=`<line x1="${xx}" y1="${T}" x2="${xx}" y2="${H-B}" stroke="currentColor" stroke-opacity=".05" stroke-dasharray="4 3"/><text x="${Math.min(xx+4,W-R-28)}" y="${T+13}" text-anchor="start" font-size="9.5" font-weight="800" font-family="Pretendard,sans-serif" fill="#5d6880">${fmtMonth(r.date)}</text>`;prevMonth=key;}});
   const step=Math.max(1,Math.ceil(rows.length/5));const chosen=[];for(let i=0;i<rows.length;i+=step)chosen.push(i);if(!chosen.includes(rows.length-1))chosen.push(rows.length-1);
   const fi=rows.length-1;const filtered=chosen.filter(i=>i!==fi).slice(0,5);filtered.push(fi);
-  let labels='';filtered.forEach((idx,pos)=>{let xx=x(idx);let anchor='middle';if(pos===0){anchor='start';xx=Math.max(xx,L+2);}else if(pos===filtered.length-1){anchor='end';xx=Math.min(xx,W-R-2);}const isLast=pos===filtered.length-1;labels+=`<text x="${xx}" y="${H-10}" text-anchor="${anchor}" font-size="${isLast?11:10}" font-weight="${isLast?800:600}" font-family="Pretendard,sans-serif" fill="${isLast?'#f7931a':'#8892a4'}">${fmtDate(rows[idx].date)}</text>`;});
+  let labels='';filtered.forEach((idx,pos)=>{let xx=x(idx);let anchor='middle';if(pos===0){anchor='start';xx=Math.max(xx,L+2);}else if(pos===filtered.length-1){anchor='end';xx=Math.min(xx,W-R-2);}const isLast=pos===filtered.length-1;labels+=`<text x="${xx}" y="${H-10}" text-anchor="${anchor}" font-size="${isLast?11:10}" font-weight="${isLast?800:600}" font-family="Pretendard,sans-serif" fill="${isLast?'#ff9500':'#8892a4'}">${fmtDate(rows[idx].date)}</text>`;});
   const hoverRects=rows.map((r,i)=>{const currX=x(i);const prevX=i===0?L:x(i-1);const nextX=i===rows.length-1?(W-R):x(i+1);const left=i===0?L:(prevX+currX)/2;const right=i===rows.length-1?(W-R):(currX+nextX)/2;return `<rect class="hz" data-i="${i}" x="${left}" y="${T}" width="${Math.max(12,right-left)}" height="${innerH}" fill="transparent"></rect>`;}).join('');
   // 평단가 기준 평가금액 선 (평단가 × 누적수량)
   const avgLinePath = avgPrice > 0
@@ -1265,22 +2018,22 @@ function renderChart(allRows, rangeYears=0) {
 
   svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" rx="16"/>
 ${grid}${monthLines}
-<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#ffffff14"/>
-<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#ffffff14"/>
+<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="currentColor" stroke-opacity=".14"/>
+<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="currentColor" stroke-opacity=".14"/>
 <defs>
-<linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".18"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient>
-<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7931a" stop-opacity=".18"/><stop offset="100%" stop-color="#f7931a" stop-opacity="0"/></linearGradient>
+<linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8e8e93" stop-opacity=".18"/><stop offset="100%" stop-color="#8e8e93" stop-opacity="0"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9500" stop-opacity=".18"/><stop offset="100%" stop-color="#ff9500" stop-opacity="0"/></linearGradient>
 </defs>
 <path d="${path('cumulativeAmount')} L ${x(rows.length-1)} ${H-B} L ${L} ${H-B} Z" fill="url(#ga)"/>
 <path d="${path('valuation')} L ${x(rows.length-1)} ${H-B} L ${L} ${H-B} Z" fill="url(#gb)"/>
-<path d="${path('cumulativeAmount')}" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="${path('valuation')}" fill="none" stroke="#f7931a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-${avgLinePath ? `<path d="${avgLinePath}" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.8"/>
-<text x="${W-R-4}" y="${Math.max(T+12, avgLabelY-7)}" text-anchor="end" font-size="10" font-weight="800" font-family="Pretendard,sans-serif" fill="#a78bfa">평단가</text>` : ''}
-${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.cumulativeAmount)}" r="${i===rows.length-1?5:2}" fill="#3b82f6" ${i<rows.length-1?'opacity=".6"':''}></circle>`).join('')}
-${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.valuation)}" r="${i===rows.length-1?6:2}" fill="#f7931a" ${i<rows.length-1?'opacity=".6"':''}></circle>`).join('')}
+<path d="${path('cumulativeAmount')}" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path('valuation')}" fill="none" stroke="#ff9500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+${avgLinePath ? `<path d="${avgLinePath}" fill="none" stroke="#af52de" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.8"/>
+<text x="${W-R-4}" y="${Math.max(T+12, avgLabelY-7)}" text-anchor="end" font-size="10" font-weight="800" font-family="Pretendard,sans-serif" fill="#af52de">평단가</text>` : ''}
+${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.cumulativeAmount)}" r="${i===rows.length-1?5:2}" fill="#8e8e93" ${i<rows.length-1?'opacity=".6"':''}></circle>`).join('')}
+${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.valuation)}" r="${i===rows.length-1?6:2}" fill="#ff9500" ${i<rows.length-1?'opacity=".6"':''}></circle>`).join('')}
 <circle cx="${x(rows.length-1)}" cy="${y(rows[rows.length-1].valuation)}" r="12" fill="rgba(247,147,26,.12)"></circle>
-<text x="${Math.min(W-R-2,x(rows.length-1)-8)}" y="${y(rows[rows.length-1].valuation)-14}" text-anchor="end" font-size="10" font-weight="800" font-family="Pretendard,sans-serif" fill="#f7931a">현재</text>
+<text x="${Math.min(W-R-2,x(rows.length-1)-8)}" y="${y(rows[rows.length-1].valuation)-14}" text-anchor="end" font-size="10" font-weight="800" font-family="Pretendard,sans-serif" fill="#ff9500">현재</text>
 ${labels}${hoverRects}`;
   svg.querySelectorAll('.hz').forEach(zone=>{
     zone.addEventListener('mouseenter',()=>{
@@ -1296,38 +2049,245 @@ ${labels}${hoverRects}`;
   });
 }
 
-function toggleThumbOnly() {
-  document.body.classList.toggle('thumb-only');
-  if(document.body.classList.contains('thumb-only')){scrollToThumbnail();}else{window.scrollTo({top:0,behavior:'smooth'});}
+function updateRow(index, key, value) {
+  if (index < 0) return;
+  const bufKey = `${index}:${key}`;
+  // 원본값과 동일하면 버퍼에서 제거, 다르면 추가
+  let orig = rows[index]?.[key];
+  if (key === 'quantity' && orig != null) orig = Math.round(Number(orig) * 1e8) / 1e8;
+  const parsed = key === 'date' ? String(value)
+               : key === 'quantity' ? (String(value).trim() === '' ? null : satsToBtc(parseNum(value)))
+               : parseNum(value);
+  if (String(parsed) === String(orig == null ? '' : orig)) {
+    delete _editBuffer[bufKey];
+  } else {
+    _editBuffer[bufKey] = parsed;
+  }
+  updateSaveEditsBar();
 }
-function scrollToThumbnail() {
-  const el=document.getElementById('thumbnailCard');
-  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+
+function updateSaveEditsBar() {
+  const bar = document.getElementById('saveEditsBar');
+  if (!bar) return;
+  const count = Object.keys(_editBuffer).length;
+  if (count > 0) {
+    bar.classList.add('visible');
+  } else {
+    bar.classList.remove('visible');
+  }
+  // dirty 스타일: 버퍼에 있는 input에만 적용
+  document.querySelectorAll('.td-input').forEach(el => el.classList.remove('dirty'));
+  Object.keys(_editBuffer).forEach(k => {
+    const [idx, field] = k.split(':');
+    const tr = document.querySelector(`[data-ri="${idx}"]`);
+    if (tr) {
+      const input = tr.querySelector(`[data-field="${field}"]`);
+      if (input) input.classList.add('dirty');
+    }
+  });
 }
-function updateRow(index,key,value) {
-  if(index<0)return;
-  if(key==='date'){rows[index][key]=String(value);}
-  else if(key==='quantity'){rows[index][key]=value===''||value===null?null:Number(value);}
-  else{rows[index][key]=Number(value||0);}
+
+function commitEdits() {
+  if (!Object.keys(_editBuffer).length) return;
+  pushUndo('변경사항을 저장했습니다.');
+  // 버퍼를 rows에 반영
+  Object.entries(_editBuffer).forEach(([k, v]) => {
+    const [idx, field] = k.split(':');
+    const i = Number(idx);
+    if (i >= 0 && i < rows.length) rows[i][field] = v;
+  });
+  _editBuffer = {};
+  _currentPage = 1;
   render();
+  maybeAutoBackup();
+  showStatus('변경사항이 저장되었습니다.');
 }
-function addRow() {
-  const computed=getComputedRows();const last=computed.at(-1);
-  rows.push({date:last?last.date:new Date().toISOString().slice(0,10),amount:100000,btcPrice:last?last.btcPrice:0,quantity:null});
+
+function discardEdits() {
+  _editBuffer = {};
+  updateSaveEditsBar();
+  // 화면 입력값을 원본으로 복원
+  renderTable(getComputedRows());
+  showStatus('수정을 취소했습니다.');
+}
+/* ===================== ADD ROW MODAL ===================== */
+function openAddModal() {
+  const computed = getComputedRows();
+  const last = computed.at(-1);
+
+  // 기본값: 마지막 기록 다음 일요일 (기록이 없으면 이번 주 일요일)
+  const nextDate = last ? ymd(nextSundayAfter(parseYmd(last.date))) : ymd(recentSunday(new Date()));
+
+  document.getElementById('amDate').value     = nextDate;
+  document.getElementById('amAmount').value   = fmtInt(last ? last.amount : 100000);
+  document.getElementById('amBtcPrice').value = '';
+  // 수량 자동 계산해서 채우기
+  const autoQty = (last && last.btcPrice > 0)
+    ? parseFloat((last.amount / last.btcPrice).toFixed(8))
+    : '';
+  document.getElementById('amQty').value = '';
+  document.getElementById('amErr').textContent = '';
+  _amTouched = false; _amPriceSource = ''; confirmAddRow._sig = '';
+  updateAddPreview();
+  document.getElementById('addModalBg').classList.add('open');
+  fillLivePrice(false);
+  if (!window.matchMedia('(max-width:680px)').matches) setTimeout(() => document.getElementById('amDate').focus(), 80);
+}
+
+/* ===== 업비트 현재가 → 매수 추가 창 자동 채우기 ===== */
+let _amTouched = false, _amPriceSource = '';
+async function fetchUpbitPrice() {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const res = await fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC', { cache:'no-store', signal:ctl.signal });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const data = await res.json();
+    const price = Array.isArray(data) && data[0] ? Number(data[0].trade_price || 0) : 0;
+    if (!price) throw new Error('no price');
+    return price;
+  } finally { clearTimeout(t); }
+}
+async function fillLivePrice(force) {
+  const el = document.getElementById('amBtcPrice'), hint = document.getElementById('amPriceHint');
+  if (!el) return;
+  if (force) _amTouched = false;
+  if (!el.value) hint.textContent = '업비트 현재가를 불러오는 중…';
+  try {
+    const price = await fetchUpbitPrice();
+    if (_amTouched) return;                       // 사용자가 이미 직접 입력했으면 덮어쓰지 않음
+    el.value = fmtInt(price); _amPriceSource = 'live';
+    updateAddPreview();
+  } catch (e) {
+    if (_amTouched) return;
+    _amPriceSource = '';
+    if (!el.value) hint.textContent = '현재가를 불러오지 못했습니다. 직접 입력해 주세요.';
+  }
+}
+function shiftAmDate(days) {
+  const el = document.getElementById('amDate');
+  const base = el.value ? parseYmd(el.value) : new Date();
+  base.setDate(base.getDate() + days);
+  el.value = ymd(base); updateAddPreview();
+}
+function setAmSunday(kind) {
+  document.getElementById('amDate').value = ymd(recentSunday(new Date()));
+  updateAddPreview();
+}
+function updateAddPreview() {
+  const date     = document.getElementById('amDate').value;
+  const dowEl = document.getElementById('amDow');
+  if (dowEl) dowEl.textContent = date ? ('요일: ' + '일월화수목금토'[parseYmd(date).getDay()] + '요일') : '';
+  const amount   = parseNum(document.getElementById('amAmount').value);
+  const btcPrice = parseNum(document.getElementById('amBtcPrice').value);
+  const qtyInput = document.getElementById('amQty');
+  const ah = document.getElementById('amAmountHint'); if (ah) ah.textContent = amount ? '= ' + krwWords(amount) : '';
+  const ph = document.getElementById('amPriceHint'); if (ph) ph.textContent = btcPrice ? '= ' + krwWords(btcPrice) + (_amPriceSource === 'live' ? ' · 업비트 현재가 기준' : '') : '매수 시점 BTC 가격';
+
+  // 금액·BTC가격 기준으로 수량 자동 계산해서 필드에 채우기
+  // (사용자가 직접 수정 중인 경우 제외: 포커스가 수량 필드에 있으면 건드리지 않음)
+  if (document.activeElement !== qtyInput && amount > 0 && btcPrice > 0) {
+    qtyInput.value = fmtInt(Math.round(amount / btcPrice * 1e8));
+  }
+
+  const qtySats = parseNum(qtyInput.value);
+  const qty = satsToBtc(qtySats);
+  const qh = document.getElementById('amQtyHint'); if (qh) qh.textContent = qtySats ? '= ' + qty.toFixed(8) + ' BTC' : '1 BTC = 100,000,000 sats';
+
+  const preview  = document.getElementById('amPreview');
+  const errEl    = document.getElementById('amErr');
+  errEl.textContent = '';
+
+  if (!date && !amount) { preview.style.display = 'none'; return; }
+
+  const computed    = getComputedRows();
+  const last        = computed.at(-1);
+  const newCumAmt   = (last ? last.cumulativeAmount : 0) + amount;
+  const newCumQty   = (last ? last.cumulativeQuantity : 0) + qty;
+  const valuation   = btcPrice > 0 ? newCumQty * btcPrice : 0;
+  const retRate     = newCumAmt > 0 ? ((valuation - newCumAmt) / newCumAmt * 100) : 0;
+
+  preview.style.display = 'block';
+  preview.innerHTML = `
+    <div class="preview-row"><span>매수 일자</span><strong>${date || '-'}</strong></div>
+    <div class="preview-row"><span>투자 금액</span><strong>${won(amount)}</strong></div>
+    <div class="preview-row"><span>BTC 매수가</span><strong>${btcPrice ? won(btcPrice) : '-'}</strong></div>
+    <div class="preview-row"><span>취득 수량</span><strong>${qtySats ? fmtInt(qtySats) + ' sats' : '-'}</strong></div>
+    <div class="preview-row" style="border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:6px">
+      <span>누적 투자금</span><strong>${won(newCumAmt)}</strong>
+    </div>
+    <div class="preview-row"><span>누적 수량</span><strong>${parseFloat(newCumQty.toFixed(8))} BTC</strong></div>
+    ${valuation ? `<div class="preview-row"><span>추정 평가금액</span><strong>${won(valuation)}</strong></div>
+    <div class="preview-row"><span>추정 수익률</span><strong style="color:${retRate>=0?'var(--good)':'var(--bad)'}">${retRate>=0?'+':''}${retRate.toFixed(2)}%</strong></div>` : ''}`;
+}
+
+function closeAddModal() {
+  document.getElementById('addModalBg').classList.remove('open');
+}
+
+function confirmAddRow() {
+  const date     = document.getElementById('amDate').value;
+  const amount   = parseNum(document.getElementById('amAmount').value);
+  const btcPrice = parseNum(document.getElementById('amBtcPrice').value);
+  const qtyVal   = document.getElementById('amQty').value;
+  const qty      = qtyVal !== '' ? satsToBtc(parseNum(qtyVal)) : (btcPrice > 0 ? Math.round(amount / btcPrice * 1e8) / 1e8 : null);
+  const errEl    = document.getElementById('amErr');
+
+  errEl.style.color = '';
+  // 유효성 검사
+  if (!date) { errEl.textContent = '매수 일자를 입력해 주세요.'; return; }
+  if (!amount || amount <= 0) { errEl.textContent = '투자 금액을 입력해 주세요.'; return; }
+  if (!btcPrice || btcPrice <= 0) { errEl.textContent = 'BTC 매수가를 입력해 주세요.'; return; }
+
+  // 확인 경고: 막지는 않고, 같은 입력으로 한 번 더 누르면 통과
+  const warns = [];
+  const todayD = new Date(); todayD.setHours(0,0,0,0);
+  if (parseYmd(date).getTime() > todayD.getTime()) warns.push('미래 날짜는 화면에서 자동 제외됩니다.');
+  if (rows.some(r => String(r.date).slice(0,10) === date)) warns.push(`${date}에 이미 기록이 있습니다.`);
+  const lastRow = getComputedRows().at(-1);
+  if (lastRow) {
+    const pr = lastRow.btcPrice, dev = pr > 0 ? Math.abs(btcPrice - pr) / pr : 0;
+    if (dev >= 0.3) warns.push(`BTC 가격이 직전 기록(${won(pr)})과 ${Math.round(dev*100)}% 차이 납니다.`);
+    const ar = lastRow.amount > 0 ? amount / lastRow.amount : 1;
+    if (ar >= 5 || ar <= 0.2) warns.push(`금액이 직전 기록(${won(lastRow.amount)})의 ${parseFloat(ar.toFixed(2))}배입니다.`);
+  }
+  const sig = [date, amount, btcPrice, qtyVal, warns.join('|')].join('#');
+  if (warns.length && confirmAddRow._sig !== sig) {
+    errEl.style.color = '#f59e0b';
+    errEl.textContent = warns.join(' ') + ' 맞다면 "추가하기"를 한 번 더 누르세요.';
+    confirmAddRow._sig = sig; return;
+  }
+  confirmAddRow._sig = '';
+
+  pushUndo(`${date} 기록을 추가했습니다.`);
+  rows.push({ date, amount, btcPrice, quantity: qty });
+  closeAddModal();
+  // 날짜 정렬 후 해당 행 페이지로 이동
+  rows.sort((a,b) => String(b.date).localeCompare(String(a.date)));
+  const newIdx = rows.findIndex(r => r.date === date && Number(r.amount) === amount && Number(r.btcPrice) === btcPrice);
+  if (newIdx >= 0) _currentPage = Math.floor(newIdx / PAGE_SIZE) + 1;
   render();
+  maybeAutoBackup();
+  showStatus(`${date} 매수 기록이 추가되었습니다.`);
+  if (window.matchMedia('(max-width:680px)').matches) setTab('records');
 }
-function duplicateLastRow() {
-  const computed=getComputedRows();const last=computed.at(-1);
-  if(!last)return addRow();
-  rows.push({date:last.date,amount:last.amount,btcPrice:last.btcPrice,quantity:null});render();
+
+/* ===== 모바일 탭 ===== */
+function setTab(tab) {
+  document.body.dataset.tab = tab;
+  document.querySelectorAll('.bn-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  window.scrollTo({ top: 0 });
+  try { sessionStorage.setItem('btc_tab', tab); } catch(e) {}
+  if (tab === 'home') setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
 }
+
+
 function deleteRow(index) {
   if (index < 0 || index >= rows.length) return;
   _pendingDelIdx = index;
   const r = rows[index];
   document.getElementById('delModalDesc').innerHTML =
     `<strong style="color:var(--ink)">${r.date}</strong> &nbsp;·&nbsp; ₩${Number(r.amount).toLocaleString('ko-KR')} &nbsp;·&nbsp; 기준가 ${r.btcPrice ? won(r.btcPrice) : '-'}` +
-    `<br><span style="color:#ef4444;font-size:12px;margin-top:6px;display:block">삭제 후 복구할 수 없습니다.</span>`;
+    `<br><span style="color:#ef4444;font-size:12px;margin-top:6px;display:block">삭제 직후에는 "실행 취소"로 되돌릴 수 있습니다.</span>`;
   document.getElementById('delModalBg').classList.add('open');
 }
 function closeDelModal() {
@@ -1336,19 +2296,16 @@ function closeDelModal() {
 }
 function confirmDelete() {
   if (_pendingDelIdx < 0) return;
+  pushUndo('행을 삭제했습니다.');
   rows.splice(_pendingDelIdx, 1);
+  _editBuffer = {};  // 버퍼 초기화 (인덱스 변동)
   _currentPage = 1;
   closeDelModal();
   render();
+  maybeAutoBackup();
   showStatus('행을 삭제했습니다.');
 }
 function sortByDate() { rows=rows.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));render(); }
-function resetOriginal() {
-  if(!confirm('원본 데이터로 되돌릴까요? 현재 수정 내용은 사라집니다.'))return;
-  rows=JSON.parse(JSON.stringify(ORIGINAL_ROWS));
-  document.getElementById('blogTitle').value='비트코인 저축 현황';
-  localStorage.removeItem(STORAGE_KEY);render();
-}
 function exportCSV() {
   const computed=getComputedRows();
   const headers=['회차','일자','금액','BTC 가격','수량','누적금액','누적수량','당시 평가금액','당시 수익률'];
@@ -1356,25 +2313,12 @@ function exportCSV() {
   const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bitcoin-saving-records.csv';a.click();URL.revokeObjectURL(a.href);
 }
-function exportJSON() {
-  const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json;charset=utf-8;'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bitcoin-saving-records.json';a.click();URL.revokeObjectURL(a.href);
-}
+function exportJSON() { exportBackup(); }
 function importJSON(file) {
   const reader=new FileReader();
   reader.onload=e=>{try{const data=JSON.parse(String(e.target.result||'[]'));if(!Array.isArray(data))throw new Error();
-    rows=data.map(r=>({date:String(r.date||'').slice(0,10),amount:Number(r.amount||0),btcPrice:Number(r.btcPrice||0)})).filter(r=>{if(!r.date)return false;const t=new Date(r.date+'T00:00:00').getTime();const today=new Date();today.setHours(0,0,0,0);return !isNaN(t)&&t<=today.getTime();});render();showStatus('JSON 불러오기 완료');}catch(err){showStatus('JSON 형식이 올바르지 않습니다.',false);}};
+    pushUndo('JSON 파일을 불러왔습니다.'); _lsSet('btc_badges_seen','null'); rows=data.map(r=>({date:String(r.date||'').slice(0,10),amount:Number(r.amount||0),btcPrice:Number(r.btcPrice||0),quantity:(r.quantity!=null&&r.quantity!=='')?Number(r.quantity):null})).filter(r=>{if(!r.date)return false;const t=new Date(r.date+'T00:00:00').getTime();const today=new Date();today.setHours(0,0,0,0);return !isNaN(t)&&t<=today.getTime();});_editBuffer={};_currentPage=1;render();showStatus(`JSON 불러오기 완료 (${rows.length}건)`);}catch(err){showStatus('JSON 형식이 올바르지 않습니다.',false);}};
   reader.readAsText(file,'utf-8');
-}
-function addNextWeek() {
-  if(!rows.length){const today=new Date();rows.unshift({date:today.toISOString().slice(0,10),amount:100000,btcPrice:0,quantity:null});render();showStatus('오늘 날짜로 행을 추가했습니다.');return;}
-  const sorted=rows.filter(r=>r&&r.date).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  const latest=sorted[0];
-  const d=new Date(String(latest.date)+'T00:00:00');if(!isNaN(d.getTime()))d.setDate(d.getDate()+7);
-  const nextDate=d.toISOString().slice(0,10);
-  if(rows.some(r=>String(r.date)===nextDate)){showStatus('해당 날짜 기록이 이미 있습니다.',false);return;}
-  rows.unshift({date:nextDate,amount:Number(latest.amount||100000),btcPrice:Number(latest.btcPrice||0),quantity:null});
-  render();showStatus(`${nextDate} 기록을 자동 추가했습니다.`);
 }
 function formatLiveTime(d) {return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 async function fetchLivePrice() {
@@ -1395,7 +2339,7 @@ async function fetchLivePrice() {
     showStatus('실시간 가격 조회에 실패했습니다.',false);
   }
 }
-function exportBackup() {
+function exportBackup(silent) {
   let goalVal = '';
   try { goalVal = localStorage.getItem(STORAGE_KEY+'_goal') || ''; } catch(e) {}
   const payload = {
@@ -1407,39 +2351,87 @@ function exportBackup() {
     rows
   };
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bitcoin-saving-backup.json';document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();const now=new Date();const ts=formatLiveTime(now);localStorage.setItem('btc_dashboard_last_backup',ts);const lbl=document.getElementById('backupTimeLabel');if(lbl)lbl.textContent='마지막 백업: '+ts;},800);
-  showStatus('백업 파일 다운로드를 시작했습니다.');
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;
+  // 자동 백업은 같은 파일명으로 덮어써서 다운로드 폴더가 어지러워지지 않게 함
+  a.download = silent ? 'bitcoin-saving-autobackup.json' : 'bitcoin-saving-records.json';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();const now=new Date();const ts=formatLiveTime(now);localStorage.setItem('btc_dashboard_last_backup',ts);try{checkBackupBanner();}catch(_e){}const lbl=document.getElementById('backupTimeLabel');if(lbl)lbl.textContent='마지막 JSON 저장: '+ts;},800);
+  if (!silent) showStatus('JSON 파일 다운로드를 시작했습니다.');
 }
+
+/* ===================== AUTO BACKUP ===================== */
+function toggleAutoBackup() {
+  _autoBackupOn = !_autoBackupOn;
+  try { localStorage.setItem(AUTOBK_KEY, _autoBackupOn ? '1' : '0'); } catch(e) {}
+  const sw = document.getElementById('autobkSwitch');
+  if (sw) sw.classList.toggle('on', _autoBackupOn);
+  showStatus(_autoBackupOn
+    ? 'JSON 자동 저장이 켜졌습니다. 기록을 저장할 때마다 파일이 자동 다운로드됩니다.'
+    : 'JSON 자동 저장이 꺼졌습니다.');
+}
+
+function maybeAutoBackup() {
+  if (!_autoBackupOn || !rows.length) return;
+  exportBackup(true);
+}
+
 function importBackup(file) {
   const reader=new FileReader();
   reader.onload=e=>{
     try {
       const data=JSON.parse(String(e.target.result||'{}'));
-      if(!data||!Array.isArray(data.rows))throw new Error();
-      rows=data.rows.map(r=>({
+
+      // 형식 자동 감지: 순수 배열(JSON 불러오기용 파일)도 허용
+      let sourceRows = null;
+      let blogTitle = null;
+      let btcGoal = null;
+      if (Array.isArray(data)) {
+        sourceRows = data;
+      } else if (data && Array.isArray(data.rows)) {
+        sourceRows = data.rows;
+        blogTitle = data.blogTitle;
+        btcGoal = data.btcGoal;
+      } else {
+        throw new Error('형식 불일치');
+      }
+
+      pushUndo('JSON 파일을 불러왔습니다.'); _lsSet('btc_badges_seen','null'); rows=sourceRows.map(r=>({
         date:String(r.date||'').slice(0,10),
         amount:Number(r.amount||0),
         btcPrice:Number(r.btcPrice||0),
         quantity:r.quantity!=null&&r.quantity!==''?Number(r.quantity):null
       })).filter(r=>r.date);
-      document.getElementById('blogTitle').value=String(data.blogTitle||'비트코인 저축 현황');
-      // ⑤ 목표 BTC 복원
-      if (data.btcGoal != null && data.btcGoal !== '') {
-        try { localStorage.setItem(STORAGE_KEY+'_goal', String(data.btcGoal)); } catch(e) {}
+
+      if (blogTitle) document.getElementById('blogTitle').value = String(blogTitle);
+
+      if (btcGoal != null && btcGoal !== '') {
+        try { localStorage.setItem(STORAGE_KEY+'_goal', String(btcGoal)); } catch(e) {}
         const gi = document.getElementById('btcGoal');
-        if (gi) gi.value = data.btcGoal;
+        if (gi) gi.value = btcGoal;
       }
+
+      _editBuffer={};_currentPage=1;
       render();
-      showStatus('백업 불러오기 완료 (목표 BTC 포함)');
-    } catch(err) { showStatus('백업 파일 형식이 올바르지 않습니다.',false); }
+      showStatus(`JSON 파일을 불러왔습니다. (${rows.length}건)`);
+    } catch(err) {
+      showStatus('파일 형식을 인식할 수 없습니다. 이 앱에서 저장한 JSON 파일인지 확인해 주세요.',false);
+    }
   };
   reader.readAsText(file,'utf-8');
 }
 function downloadCapture() {
+  const maskIds = ['thumbInvested','thumbRounds','thumbBtc','thumbValue','thumbPrice','thumbPnl','thumbAvg','thumbLast'];
+  const saved = [];
+  if (document.body.classList.contains('privacy')) {
+    maskIds.forEach(id => { const el = document.getElementById(id); if (el) { saved.push([el, el.textContent]); el.textContent = '•••••'; } });
+  }
+  const p = _captureCore();
+  Promise.resolve(p).finally(() => saved.forEach(([el, t]) => { el.textContent = t; }));
+}
+function _captureCore() {
   const target=document.getElementById('thumbnailCard')||document.body;
   if(typeof html2canvas!=='function'){showStatus('캡처 기능을 불러오지 못했습니다.',false);return;}
-  html2canvas(target,{scale:2,backgroundColor:null}).then(canvas=>{const link=document.createElement('a');link.download='bitcoin-saving-dashboard.png';link.href=canvas.toDataURL('image/png');link.click();showStatus('이미지 저장 완료');});
+  return html2canvas(target,{scale:2,backgroundColor:null}).then(canvas=>{const link=document.createElement('a');link.download='bitcoin-saving-dashboard.png';link.href=canvas.toDataURL('image/png');link.click();showStatus('이미지 저장 완료');});
 }
 
 /* ===================== EXCEL EXPORT ===================== */
@@ -1509,7 +2501,7 @@ function exportExcel() {
   XLSX.utils.book_append_sheet(wb, wsSummary, '요약');
 
   const title = (document.getElementById('blogTitle').value || '비트코인저축').replace(/\s+/g,'_');
-  const date = new Date().toISOString().slice(0,10);
+  const date = ymd(new Date());
   XLSX.writeFile(wb, `${title}_${date}.xlsx`);
   showStatus('엑셀 파일 다운로드를 시작했습니다.');
 }
@@ -1563,7 +2555,7 @@ function importExcel(file) {
         let rawDate = row[dateCol];
         let dateStr = '';
         if (rawDate instanceof Date) {
-          dateStr = rawDate.toISOString().slice(0,10);
+          dateStr = ymd(new Date(rawDate.getTime() + 12*3600*1000)); // 엑셀 날짜 UTC 보정(정오 기준)
         } else {
           dateStr = String(rawDate || '').slice(0,10).replace(/\./g,'-');
         }
@@ -1601,7 +2593,7 @@ function openExcelModal(parsed) {
     return t > today.getTime();
   }).length;
   if (futureCnt > 0) {
-    warnEl.textContent = `⚠️ 미래 날짜 ${futureCnt}건은 화면에서 자동 제외됩니다.`;
+    warnEl.textContent = `미래 날짜 ${futureCnt}건은 화면에서 자동 제외됩니다.`;
     warnEl.classList.remove('hidden');
   } else {
     warnEl.classList.add('hidden');
@@ -1637,7 +2629,7 @@ function closeExcelModal() {
 
 function applyExcelImport() {
   if (!_pendingExcelRows.length) return;
-  rows = _pendingExcelRows;
+  pushUndo('엑셀 데이터를 적용했습니다.'); _lsSet('btc_badges_seen','null'); rows = _pendingExcelRows;
   closeExcelModal();
   render();
   showStatus(`엑셀 데이터 ${rows.length}건을 성공적으로 적용했습니다.`);
@@ -1685,7 +2677,7 @@ function updateGoalStats() {
     const remaining = Math.max(0, goal - totalBTC);
     if (remEl) {
       if (progress >= 100) {
-        remEl.textContent = '🎉 목표를 달성했습니다!';
+        remEl.textContent = '목표를 달성했습니다!';
         remEl.style.color = 'var(--good)';
       } else {
         remEl.textContent = `목표까지 ${remaining.toFixed(8)} BTC 남았습니다.`;
@@ -1702,8 +2694,8 @@ function updateGoalStats() {
           const weeksLeft = Math.ceil(remaining / weeklyBtc);
           const eta = new Date();
           eta.setDate(eta.getDate() + weeksLeft * 7);
-          const etaStr = eta.toISOString().slice(0,10);
-          forecastEl.textContent = `📅 현재 페이스라면 약 ${weeksLeft}주 후 달성 예정 (${etaStr})`;
+          const etaStr = ymd(eta);
+          forecastEl.textContent = `현재 페이스라면 약 ${weeksLeft}주 후 달성 예정 (${etaStr})`;
           forecastEl.style.display = 'inline-block';
         } else { forecastEl.style.display = 'none'; }
       } else { forecastEl.style.display = 'none'; }
@@ -1728,6 +2720,16 @@ function setChartRange(years) {
 }
 
 /* ===================== YEAR SUMMARY ===================== */
+function renderInsights(c) {
+  const st=document.getElementById('insightStats'), rl=document.getElementById('recentList');
+  if(!st||!rl||!c.length) return;
+  const prices=c.map(r=>r.btcPrice), min=c.reduce((a,b)=>b.btcPrice<a.btcPrice?b:a), max=c.reduce((a,b)=>b.btcPrice>a.btcPrice?b:a);
+  const last=c.at(-1), l4=c.slice(-4), avg4=l4.reduce((a,r)=>a+r.btcPrice,0)/l4.length;
+  const days=Math.round((parseYmd(last.date)-parseYmd(c[0].date))/86400000), yrs=(days/365.25).toFixed(1);
+  const cell=(l,v,s)=>`<div class="ins"><div class="ins-l">${l}</div><div class="ins-v">${v}</div><div class="ins-s">${s}</div></div>`;
+  st.innerHTML=cell('최저 매수가',won(min.btcPrice),min.date)+cell('최고 매수가',won(max.btcPrice),max.date)+cell('최근 4주 평균',won(Math.round(avg4)),'매수가 기준')+cell('저축 기간',yrs+'년',`${c.length}회 · ${days}일`);
+  rl.innerHTML=c.slice(-10).reverse().map(r=>`<div class="recent-row"><span class="rn">${r.round}회</span><span>${r.date}</span><span class="rb">${won(r.btcPrice)}</span><strong>${btcNum?btcNum(r.quantity):r.quantity} BTC</strong></div>`).join('');
+}
 function renderYearSummary(computed) {
   const container = document.getElementById('yearSummaryList');
   if (!container) return;
@@ -1777,24 +2779,374 @@ function toggleYear(id) {
 document.addEventListener('DOMContentLoaded', () => {
   const bg = document.getElementById('delModalBg');
   if (bg) bg.addEventListener('click', e => { if(e.target===bg) closeDelModal(); });
+  const abg = document.getElementById('addModalBg');
+  if (abg) abg.addEventListener('click', e => { if(e.target===abg) closeAddModal(); });
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
   loadState();
   document.getElementById('blogTitle').addEventListener('input',render);
   document.getElementById('searchInput').addEventListener('input',e=>{searchKeyword=e.target.value;renderTable(getComputedRows());});
-  document.getElementById('importFile').addEventListener('change',e=>{if(e.target.files&&e.target.files[0])importJSON(e.target.files[0]);e.target.value='';});
   document.getElementById('excelFile').addEventListener('change',e=>{if(e.target.files&&e.target.files[0])importExcel(e.target.files[0]);});
   document.getElementById('excelModal').addEventListener('click', e => { if(e.target===e.currentTarget) closeExcelModal(); });
   document.getElementById('backupFile').addEventListener('change',e=>{if(e.target.files&&e.target.files[0])importBackup(e.target.files[0]);e.target.value='';});
   const saved=localStorage.getItem('btc_dashboard_last_backup');
-  if(saved){const lbl=document.getElementById('backupTimeLabel');if(lbl)lbl.textContent='마지막 백업: '+saved;}
+  if(saved){const lbl=document.getElementById('backupTimeLabel');if(lbl)lbl.textContent='마지막 JSON 저장: '+saved;}
   try {
     const savedGoal = localStorage.getItem(STORAGE_KEY + '_goal');
     if (savedGoal) { const gi=document.getElementById('btcGoal'); if(gi) gi.value=savedGoal; }
   } catch(e) {}
+  try {
+    _autoBackupOn = localStorage.getItem(AUTOBK_KEY) === '1';
+    const sw = document.getElementById('autobkSwitch');
+    if (sw) sw.classList.toggle('on', _autoBackupOn);
+  } catch(e) {}
   render();
 });
+try { const t = sessionStorage.getItem("btc_tab"); if (t && window.matchMedia("(max-width:680px)").matches) setTab(t); } catch(e) {}
+
+/* ===================== PWA ===================== */
+let _deferredInstall = null;
+const _isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function _showInstallCard(desc, withBtn) {
+  const card = document.getElementById('installCard'); if (!card || _isStandalone()) return;
+  if (desc) document.getElementById('installDesc').textContent = desc;
+  document.getElementById('installBtn').style.display = withBtn ? '' : 'none';
+  card.style.display = 'flex';
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _deferredInstall = e; _showInstallCard(null, true); });
+window.addEventListener('appinstalled', () => { _deferredInstall = null; const c = document.getElementById('installCard'); if (c) c.style.display = 'none'; showStatus('앱이 설치되었습니다.'); });
+async function doInstall() {
+  if (!_deferredInstall) return;
+  _deferredInstall.prompt();
+  try { await _deferredInstall.userChoice; } catch(e) {}
+  _deferredInstall = null;
+  document.getElementById('installBtn').style.display = 'none';
+}
+// iOS Safari는 설치 이벤트가 없으므로 안내만 표시
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !_isStandalone()) {
+  document.addEventListener('DOMContentLoaded', () => _showInstallCard('Safari 하단의 공유 버튼 → "홈 화면에 추가"를 누르면 앱처럼 설치됩니다.', false));
+}
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW 등록 실패', err)));
+}
+// 설치된 앱에서 영구 저장소 요청 (브라우저가 임의로 데이터를 정리하는 것을 방지)
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e) {}
+
+/* ===================== 다크 모드 ===================== */
+const _SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const _MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function currentTheme() {
+  const t = document.documentElement.getAttribute('data-theme');
+  if (t === 'dark' || t === 'light') return t;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyTheme(t, save) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (save) { try { localStorage.setItem('btc_theme', t); } catch(e) {} }
+  const btn = document.getElementById('themeBtn');
+  if (btn) { btn.innerHTML = t === 'dark' ? _SUN : _MOON; btn.title = t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'; }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#f5f5f7');
+}
+function toggleTheme() { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); }
+applyTheme(currentTheme(), false);
+try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { let saved=null; try{saved=localStorage.getItem('btc_theme');}catch(_){} if (!saved) applyTheme(e.matches ? 'dark' : 'light', false); }); } catch(e) {}
+
+/* ===================== 백업 경고 배너 ===================== */
+const BACKUP_WARN_DAYS = 14;      // 마지막 JSON 저장 후 이 기간이 지나면 안내
+const BACKUP_NEVER_DAYS = 3;      // 한 번도 저장하지 않은 경우, 첫 실행 후 이 기간이 지나면 안내
+function _lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+function _lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+function checkBackupBanner() {
+  const box = document.getElementById('backupBanner'); if (!box) return;
+  if (!_lsGet('btc_first_seen')) _lsSet('btc_first_seen', ymd(new Date()));
+  if (!rows.length) { box.style.display = 'none'; return; }
+  if (_lsGet('btc_backup_dismissed') === ymd(new Date())) { box.style.display = 'none'; return; }
+  const last = _lsGet('btc_dashboard_last_backup');           // "YYYY-MM-DD HH:MM" (로컬 시간)
+  const now = new Date();
+  let days, msg;
+  if (last) {
+    const d = new Date(last.replace(' ', 'T'));
+    days = Math.floor((now - d) / 86400000);
+    if (!(days >= BACKUP_WARN_DAYS)) { box.style.display = 'none'; return; }
+    msg = `마지막 JSON 저장이 <strong>${days}일 전</strong>입니다. 데이터가 사라질 때를 대비해 지금 저장해 두세요.`;
+  } else {
+    days = Math.floor((now - parseYmd(_lsGet('btc_first_seen'))) / 86400000);
+    if (!(days >= BACKUP_NEVER_DAYS)) { box.style.display = 'none'; return; }
+    msg = `아직 <strong>JSON 저장을 한 적이 없습니다.</strong> 이 기기의 브라우저가 초기화되면 기록이 사라질 수 있어요.`;
+  }
+  document.getElementById('backupBannerMsg').innerHTML = msg;
+  box.style.display = 'flex';
+}
+function dismissBackupBanner() {
+  _lsSet('btc_backup_dismissed', ymd(new Date()));
+  document.getElementById('backupBanner').style.display = 'none';
+}
+
+/* ===================== 실행 취소 ===================== */
+let _undoStack = [], _undoTimer = null;
+function pushUndo(label) {
+  try { _undoStack.push({ label, snap: JSON.stringify(rows) }); if (_undoStack.length > 10) _undoStack.shift(); } catch(e) {}
+  const t = document.getElementById('undoToast'); if (!t) return;
+  document.getElementById('undoMsg').textContent = label;
+  t.classList.add('show'); clearTimeout(_undoTimer); _undoTimer = setTimeout(hideUndoToast, 9000);
+}
+function hideUndoToast() { const t = document.getElementById('undoToast'); if (t) t.classList.remove('show'); }
+function undoLast() {
+  const u = _undoStack.pop(); if (!u) { hideUndoToast(); return; }
+  rows = JSON.parse(u.snap); _editBuffer = {}; _currentPage = 1;
+  hideUndoToast(); render(); showStatus('실행을 취소했습니다.');
+}
+
+/* ===================== 기록 필터 ===================== */
+let _recFilter = 'all';
+function filteredDesc(computed) {
+  let a = computed.slice().reverse();
+  if (_recFilter === 'recent12') a = a.slice(0, 12);
+  else if (/^\d{4}$/.test(_recFilter)) a = a.filter(r => r.date.startsWith(_recFilter));
+  const k = searchKeyword.trim();
+  if (k) a = a.filter(r => r.date.includes(k));
+  return a;
+}
+function setRecFilter(v) { _recFilter = v; _currentPage = 1; renderTable(getComputedRows()); }
+function renderRecFilter(computed, count) {
+  const box = document.getElementById('recFilter'); if (!box) return;
+  const years = [...new Set(computed.map(r => r.date.slice(0, 4)))].sort().reverse();
+  if (_recFilter !== 'all' && _recFilter !== 'recent12' && !years.includes(_recFilter)) _recFilter = 'all';
+  const chip = (v, label) => `<button type="button" class="rf-chip${_recFilter === v ? ' active' : ''}" onclick="setRecFilter('${v}')">${label}</button>`;
+  box.innerHTML = chip('all', '전체') + chip('recent12', '최근 12주') + years.map(y => chip(y, y)).join('') + `<span class="rf-count">${count.toLocaleString('ko-KR')}건</span>`;
+}
+
+/* ===================== 금액 숨기기 ===================== */
+const _EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const _EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5.6 19 2 12 2 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M1 1l22 22"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function applyPrivacy(on, save) {
+  document.body.classList.toggle('privacy', on);
+  if (save) _lsSet('btc_privacy', on ? '1' : '0');
+  const b = document.getElementById('privacyBtn');
+  if (b) { b.innerHTML = on ? _EYE_OFF : _EYE; b.title = on ? '금액 보이기' : '금액 숨기기'; b.setAttribute('aria-pressed', String(on)); }
+}
+function togglePrivacy() { applyPrivacy(!document.body.classList.contains('privacy'), true); showStatus(document.body.classList.contains('privacy') ? '금액을 가렸습니다. 수익률만 보입니다.' : '금액을 다시 표시합니다.'); }
+applyPrivacy(_lsGet('btc_privacy') === '1', false);
+
+/* ===================== 보유량 추이 · 목표 경로 ===================== */
+function renderHoldChart(c) {
+  const svg = document.getElementById('holdChart'), sub = document.getElementById('holdSub');
+  if (!svg || !c.length) return;
+  const goal = Number(_lsGet(STORAGE_KEY + '_goal') || 0);
+  const W = 640, H = 300, L = 54, R = 30, T = 26, B = 32, iw = W - L - R, ih = H - T - B;
+  const t0 = parseYmd(c[0].date).getTime(), tL = parseYmd(c.at(-1).date).getTime();
+  const cum = c.at(-1).cumulativeQuantity;
+  let tEnd = tL, weeksLeft = 0, eta = null, weekly = 0, capped = false, endVal = cum, msg = '';
+  if (!(goal > 0)) {
+    msg = '목표 BTC를 설정하면 달성까지의 예상 경로가 점선으로 표시됩니다.';
+  } else if (cum >= goal) {
+    msg = `목표 ${goal} BTC를 달성했습니다.`;
+  } else {
+    const rec = c.slice(-8);
+    if (rec.length >= 2) weekly = rec.reduce((a, r) => a + r.quantity, 0) / rec.length;
+    if (weekly > 0) {
+      weeksLeft = Math.ceil((goal - cum) / weekly);
+      if (weeksLeft > 520) { weeksLeft = 520; capped = true; }
+      const now = new Date(); eta = new Date(now.getFullYear(), now.getMonth(), now.getDate() + weeksLeft * 7);
+      tEnd = Math.max(tL + 86400000, eta.getTime()); endVal = capped ? cum + weekly * weeksLeft : goal;
+      msg = capped ? `현재 속도(주당 ${fmtInt(btcToSats(weekly))} sats)로는 10년 안에 목표에 닿기 어렵습니다.`
+                   : `최근 ${rec.length}회 평균 주당 <span class="amt">${fmtInt(btcToSats(weekly))} sats</span>씩 모으는 속도라면 약 ${weeksLeft}주 뒤(${ymd(eta)}) 목표에 닿습니다.`;
+    }
+  }
+  sub.innerHTML = msg;
+  const yMax = (Math.max(cum, goal > 0 ? goal : 0, endVal) * 1.1) || 1;
+  const x = t => L + (t - t0) / ((tEnd - t0) || 1) * iw, y = v => T + ih - (v / yMax) * ih;
+  const dig = yMax < 0.2 ? 3 : 2;
+  let grid = '', xl = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = yMax * i / 4, yy = y(v);
+    grid += `<line x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}" stroke="currentColor" stroke-opacity=".08"/><text class="amt" x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#8e8e93">${v.toFixed(dig)}</text>`;
+  }
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(tEnd).getFullYear();
+  for (let yr = y0 + 1; yr <= y1; yr++) {
+    const t = new Date(yr, 0, 1).getTime(); if (t <= t0 || t >= tEnd) continue;
+    if ((y1 - y0) > 8 && (yr % 2)) continue;
+    xl += `<line x1="${x(t)}" y1="${T}" x2="${x(t)}" y2="${H - B}" stroke="currentColor" stroke-opacity=".05"/><text x="${x(t)}" y="${H - B + 18}" text-anchor="middle" font-size="11" fill="#8e8e93">${yr}</text>`;
+  }
+  const pts = c.map(r => `${x(parseYmd(r.date).getTime()).toFixed(1)} ${y(r.cumulativeQuantity).toFixed(1)}`);
+  const line = 'M ' + pts.join(' L ');
+  const area = `${line} L ${x(tL).toFixed(1)} ${H - B} L ${x(t0).toFixed(1)} ${H - B} Z`;
+  let proj = '', goalLn = '';
+  if (goal > 0) goalLn = `<line x1="${L}" y1="${y(goal)}" x2="${W - R}" y2="${y(goal)}" stroke="#8e8e93" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${L + 6}" y="${y(goal) - 7}" font-size="11" font-weight="600" fill="#8e8e93">목표 ${goal} BTC</text>`;
+  if (eta) {
+    proj = `<path d="M ${x(tL).toFixed(1)} ${y(cum).toFixed(1)} L ${x(tEnd).toFixed(1)} ${y(endVal).toFixed(1)}" fill="none" stroke="#ff9500" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <circle cx="${x(tEnd)}" cy="${y(endVal)}" r="5.5" fill="var(--card)" stroke="#ff9500" stroke-width="2.5"/>
+      <text x="${Math.min(W - R, x(tEnd) + 2)}" y="${y(endVal) - 12}" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">${capped ? '10년+' : ymd(eta)}</text>`;
+  }
+  svg.innerHTML = `<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9500" stop-opacity=".22"/><stop offset="1" stop-color="#ff9500" stop-opacity="0"/></linearGradient></defs>
+    ${grid}${xl}${goalLn}<path d="${area}" fill="url(#hg)"/><path d="${line}" fill="none" stroke="#ff9500" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>${proj}
+    <circle cx="${x(tL)}" cy="${y(cum)}" r="4.5" fill="#ff9500"/>
+    <text class="amt" x="${x(tL) - 8}" y="${y(cum) + 18}" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">현재 ${cum.toFixed(4)} BTC</text>`;
+}
+
+/* ===================== 월별 평균 매수가 ===================== */
+let _monthRange = 24;
+function setMonthRange(n) {
+  _monthRange = n;
+  document.querySelectorAll('#monthFilter .cf-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === n));
+  renderMonthChart(getComputedRows());
+}
+function renderMonthChart(c) {
+  const svg = document.getElementById('monthChart'), sub = document.getElementById('monthSub');
+  if (!svg || !c.length) return;
+  const m = {};
+  c.forEach(r => { const k = r.date.slice(0, 7); const o = m[k] || (m[k] = { amt: 0, qty: 0, n: 0 }); o.amt += r.amount; o.qty += r.quantity; o.n++; });
+  let keys = Object.keys(m).sort(); if (_monthRange > 0) keys = keys.slice(-_monthRange);
+  const vals = keys.map(k => m[k].amt / m[k].qty);
+  const last = c.at(-1), avg = last.cumulativeAmount / last.cumulativeQuantity;
+  const below = vals.filter(v => v <= avg).length;
+  sub.innerHTML = `최근 ${keys.length}개월 중 <strong>${below}개월</strong>을 평단가(<span class="amt">${won(avg)}</span>) 이하로 매수했습니다.`;
+  const W = 640, H = 300, L = 54, R = 12, T = 22, B = 34, iw = W - L - R, ih = H - T - B;
+  const yMax = Math.max(...vals, avg) * 1.1;
+  const y = v => T + ih - (v / yMax) * ih, slot = iw / keys.length, bw = Math.max(3, slot * 0.64);
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = yMax * i / 4, yy = y(v);
+    grid += `<line x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}" stroke="currentColor" stroke-opacity=".08"/><text class="amt" x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#8e8e93">${Math.round(v / 1e4).toLocaleString('ko-KR')}만</text>`;
+  }
+  const step = Math.ceil(keys.length / 8);
+  const bars = keys.map((k, i) => {
+    const v = vals[i], x0 = L + slot * i + (slot - bw) / 2, h = Math.max(1, (H - B) - y(v));
+    const lab = i % step === 0 || i === keys.length - 1 ? `<text x="${x0 + bw / 2}" y="${H - B + 17}" text-anchor="middle" font-size="10.5" fill="#8e8e93">${k.slice(2, 4)}.${k.slice(5)}</text>` : '';
+    return `<rect x="${x0.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, bw / 3)}" fill="${v <= avg ? '#ff9500' : '#8e8e93'}" fill-opacity="${v <= avg ? 1 : .5}"><title>${k} · 평균 ${won(v)} · ${m[k].n}회</title></rect>${lab}`;
+  }).join('');
+  svg.innerHTML = `${grid}${bars}<line x1="${L}" y1="${y(avg)}" x2="${W - R}" y2="${y(avg)}" stroke="#af52de" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${W - R}" y="${y(avg) - 6}" text-anchor="end" font-size="11" font-weight="700" fill="#af52de">평단가</text>`;
+}
+
+/* ===================== 연속 기록 · 배지 ===================== */
+function calcStreaks(c) {
+  const out = { current: 0, longest: 0, reach: {} };
+  if (!c.length) return out;
+  const days = c.map(r => Math.round(parseYmd(r.date).getTime() / 86400000));
+  let run = 1;
+  const mark = (n, d) => { if (!out.reach[n]) out.reach[n] = c[d].date; };
+  mark(1, 0);
+  for (let i = 1; i < c.length; i++) {
+    const gap = days[i] - days[i - 1];
+    if (gap === 0) continue;
+    run = gap <= 10 ? run + 1 : 1;
+    mark(run, i);
+    if (run > out.longest) out.longest = run;
+  }
+  if (out.longest < 1) out.longest = 1;
+  const today = Math.round(parseYmd(ymd(new Date())).getTime() / 86400000);
+  out.current = (today - days.at(-1) > 14) ? 0 : run;
+  // reach[n]: n주 연속에 처음 도달한 날짜 (정확한 첫 도달일 기록)
+  out.reach = {}; run = 1;
+  for (let i = 1; i < c.length; i++) {
+    const gap = days[i] - days[i - 1]; if (gap === 0) continue;
+    run = gap <= 10 ? run + 1 : 1;
+    if (!out.reach[run]) out.reach[run] = c[i].date;
+  }
+  return out;
+}
+
+function computeBadges(c, st) {
+  const B = [], last = c.at(-1) || {}, n = c.length;
+  const cumQ = last.cumulativeQuantity || 0, cumA = last.cumulativeAmount || 0;
+  const firstWhere = (fn) => { const r = c.find(fn); return r ? r.date : null; };
+  const add = (id, group, tier, title, desc, cur, goal, date, label) =>
+    B.push({ id, group, tier, title, desc, earned: cur >= goal, date: cur >= goal ? date : null, progress: Math.min(1, goal ? cur / goal : 0), label });
+  [[0.01,1,'백만 사토시'],[0.05,1,'오백만 사토시'],[0.1,2,'0.1 클럽'],[0.25,2,'쿼터 코인'],[0.5,3,'하프 코인'],[1,4,'원 코인']]
+    .forEach(([k, t, name]) => add('btc' + k, 'btc', t, name, `${k} BTC 보유`, cumQ, k, firstWhere(r => r.cumulativeQuantity >= k), `${cumQ.toFixed(4)} / ${k} BTC`));
+  [[5e6,1,'500만 원'],[1e7,1,'1천만 원'],[2e7,2,'2천만 원'],[3e7,2,'3천만 원'],[5e7,3,'5천만 원'],[1e8,4,'1억 원']]
+    .forEach(([k, t, name]) => add('inv' + k, 'invest', t, name + ' 달성', `누적 투자 ${name}`, cumA, k, firstWhere(r => r.cumulativeAmount >= k), `${won(cumA)} / ${won(k)}`));
+  [[4,1],[12,1],[26,2],[52,3],[100,4]].forEach(([k, t]) =>
+    add('streak' + k, 'streak', t, `${k}주 연속`, `${k}주 연속 적립`, st.longest, k, st.reach[k], `최장 ${st.longest} / ${k}주`));
+  const maxRet = c.reduce((a, r) => Math.max(a, r.returnRate || 0), -Infinity);
+  [[50,2],[100,3],[200,4]].forEach(([k, t]) =>
+    add('ret' + k, 'return', t, `수익률 +${k}%`, `평가 수익률 +${k}% 도달`, maxRet, k, firstWhere(r => (r.returnRate || 0) >= k), `최고 ${isFinite(maxRet) ? maxRet.toFixed(0) : 0}% / ${k}%`));
+  let dip = null;
+  for (let i = 1; i < n; i++) {
+    const prev = c.slice(Math.max(0, i - 52), i), mx = Math.max(...prev.map(r => r.btcPrice));
+    if (prev.length >= 10 && c[i].btcPrice <= mx * 0.7) { dip = c[i].date; break; }
+  }
+  B.push({ id: 'dip', group: 'special', tier: 2, title: '저점 줍기', desc: '최근 1년 최고가보다 30% 이상 낮을 때 적립', earned: !!dip, date: dip, progress: dip ? 1 : 0, label: dip ? '' : '아직 없음' });
+  let wasNeg = false, avgDown = null;
+  for (const r of c) { if ((r.returnRate || 0) < 0) wasNeg = true; else if (wasNeg) { avgDown = r.date; break; } }
+  B.push({ id: 'avgdown', group: 'special', tier: 3, title: '물타기 성공', desc: '손실 구간에서 계속 적립해 수익으로 전환', earned: !!avgDown, date: avgDown, progress: avgDown ? 1 : 0, label: wasNeg ? '손실 중' : '아직 없음' });
+  let runMax = 0, crashRun = 0, bestRun = 0, crashDate = null;
+  c.forEach((r, i) => {
+    runMax = Math.max(runMax, r.btcPrice);
+    const gap = i ? Math.round((parseYmd(r.date) - parseYmd(c[i - 1].date)) / 86400000) : 0;
+    if (r.btcPrice <= runMax * 0.5) { crashRun = (crashRun && gap <= 10) ? crashRun + 1 : 1; } else crashRun = 0;
+    bestRun = Math.max(bestRun, crashRun);
+    if (crashRun >= 4 && !crashDate) crashDate = r.date;
+  });
+  B.push({ id: 'crash', group: 'special', tier: 4, title: '폭락장 버티기', desc: '고점 대비 -50% 구간에서 4주 연속 적립', earned: !!crashDate, date: crashDate, progress: Math.min(1, bestRun / 4), label: `${Math.min(bestRun, 4)} / 4주` });
+  const byYear = {}; c.forEach(r => { const y = r.date.slice(0, 4); byYear[y] = (byYear[y] || 0) + 1; });
+  const years = Object.keys(byYear).sort();
+  years.forEach((y, i) => {
+    const earned = byYear[y] >= 50;
+    if (i === 0 && !earned) return;
+    if (!earned && Number(y) > new Date().getFullYear()) return;
+    const d = earned ? c.filter(r => r.date.startsWith(y))[49].date : null;
+    B.push({ id: 'year' + y, group: 'year', tier: 3, title: `${y} 완주`, desc: `${y}년 50회 이상 적립`, earned, date: d, progress: Math.min(1, byYear[y] / 50), label: `${byYear[y]} / 50회` });
+  });
+  return B;
+}
+
+const GROUP_NAMES = { round: '적립 횟수', btc: '보유량', invest: '누적 투자금', streak: '연속 기록', return: '수익률 · 특별', year: '연간 완주' };
+function medalSVG(tier, group, earned) {
+  const fill = earned ? `url(#medalT${tier})` : 'var(--border)';
+  const g = {
+    round: '<path d="M7 20l5-9 3 5 2-3 5 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    btc: '<text x="16" y="21.5" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" font-family="Pretendard,sans-serif">₿</text>',
+    invest: '<text x="16" y="21.5" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="Pretendard,sans-serif">₩</text>',
+    streak: '<rect x="8" y="9" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    return: '<path d="M8 21l6-6 3 3 7-8M18 10h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    special: '<path d="M16 8l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    year: '<circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.5 16.3l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  }[group] || '';
+  return `<svg class="medal ${earned ? 'on' : 'off'}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="${fill}"/><circle cx="16" cy="16" r="12.3" fill="none" stroke="${earned ? 'rgba(255,255,255,.55)' : 'var(--border2)'}" stroke-width="1"/><g class="glyph" style="color:${earned ? 'rgba(0,0,0,.6)' : 'var(--muted2)'}">${g}</g></svg>`;
+}
+
+const TITLES = [[0,'새내기 적립러'],[2,'꾸준한 걸음'],[5,'베테랑 코이너'],[9,'산악 대장'],[13,'전설의 적립가'],[18,'명예의 전당']];
+function renderAchievements(c) {
+  const body = document.getElementById('achvBody'); if (!body || !c.length) return;
+  const st = calcStreaks(c), badges = computeBadges(c, st), n = c.length;
+  const got = badges.filter(b => b.earned), total = badges.length;
+  const title = TITLES.filter(t => got.length >= t[0]).at(-1)[1];
+  const next = badges.filter(b => !b.earned && b.group !== 'special').sort((a, b) => b.progress - a.progress)[0];
+  let h = `<div class="achv-head">
+    <div class="achv-stat"><div class="l">현재 칭호</div><div class="v" style="font-size:24px">${title}</div><div class="s">배지 ${got.length} / ${total}개 획득</div><div class="achv-bar"><i style="width:${(got.length / total * 100).toFixed(0)}%"></i></div></div>
+    <div class="achv-stat"><div class="l">연속 적립</div><div class="v">${st.current}<span style="font-size:15px;font-weight:500"> 주</span></div><div class="s">최장 기록 ${st.longest}주</div></div>
+    <div class="achv-stat"><div class="l">다음 배지</div><div class="v" style="font-size:20px">${next ? next.title : '모두 획득'}</div><div class="s">${next ? next.label : ''}</div>${next ? `<div class="achv-bar"><i style="width:${(next.progress * 100).toFixed(0)}%"></i></div>` : ''}</div>
+  </div>
+  `;
+  Object.keys(GROUP_NAMES).filter(g => g !== 'special').forEach(g => {
+    const list = badges.filter(b => b.group === g || (g === 'return' && b.group === 'special')); if (!list.length) return;
+    h += `<div class="badge-group-title">${GROUP_NAMES[g]}</div><div class="badge-grid">` + list.map(b =>
+      `<div class="badge ${b.earned ? '' : 'locked'}">${medalSVG(b.tier, b.group, b.earned)}<div class="b-title">${b.title}</div><div class="b-desc">${b.desc}</div>` +
+      (b.earned ? `<div class="b-meta">${b.date || ''}</div>` : `<div class="b-bar"><i style="width:${(b.progress * 100).toFixed(0)}%"></i></div><div class="b-meta">${b.label || ''}</div>`) + '</div>').join('') + '</div>';
+  });
+  body.innerHTML = h;
+  const tz = document.getElementById('achvTeaser');
+  if (tz) tz.innerHTML = `<div><div class="t-main">${title} · 배지 ${got.length}/${total}</div><div class="t-sub">연속 ${st.current}주${next ? ' · 다음 ' + next.title : ''}</div></div><div class="t-go">업적 보기</div>`;
+  checkNewBadges(badges);
+}
+function checkNewBadges(badges) {
+  let seen = null;
+  try { seen = JSON.parse(_lsGet('btc_badges_seen')); } catch (e) {}
+  const ids = badges.filter(b => b.earned).map(b => b.id);
+  if (!Array.isArray(seen)) { _lsSet('btc_badges_seen', JSON.stringify(ids)); return; }
+  const fresh = badges.filter(b => b.earned && !seen.includes(b.id));
+  if (!fresh.length) return;
+  _lsSet('btc_badges_seen', JSON.stringify(ids));
+  showBadgeModal(fresh);
+}
+function showBadgeModal(list) {
+  document.getElementById('bmList').innerHTML = list.map(b => `<div class="bm-item">${medalSVG(b.tier, b.group, true)}<div class="b-title">${b.title}</div><div class="b-desc">${b.desc}</div></div>`).join('');
+  document.getElementById('badgeModalBg').classList.add('open');
+}
+function closeBadgeModal() { document.getElementById('badgeModalBg').classList.remove('open'); }
 </script>
 </body>
 </html>
