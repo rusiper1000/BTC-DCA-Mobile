@@ -1256,6 +1256,14 @@ body.privacy #livePriceVal, body.privacy #holdSub .amt { filter:blur(7px); user-
   .badge-modal-bg { align-items:flex-end; padding:0; }
   .badge-modal { border-radius:28px 28px 0 0; max-width:none; padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
 }
+
+.recent-row .rd, .recent-row .rn { white-space:nowrap; }
+.img-prev { display:block; max-width:100%; max-height:48vh; margin:16px auto; border-radius:16px; -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto; }
+@media (max-width:680px) {
+  .recent-row { grid-template-columns:42px auto 1fr auto; gap:8px; padding:8px 10px; font-size:12.5px; }
+  .recent-row .rb { text-align:right; font-size:11.5px; white-space:nowrap; }
+  .recent-row strong { white-space:nowrap; font-size:12.5px; }
+}
 </style>
 </head>
 <body data-tab="home">
@@ -1647,6 +1655,16 @@ body.privacy #livePriceVal, body.privacy #holdSub .amt { filter:blur(7px); user-
       <button class="btn btn-ghost btn-sm" onclick="closeDelModal()">취소</button>
       <button class="btn btn-sm btn-danger" onclick="confirmDelete()">삭제</button>
     </div>
+  </div>
+</div>
+
+<div id="imgModalBg" class="badge-modal-bg" onclick="if(event.target===this)closeImageModal()">
+  <div class="badge-modal" role="dialog" aria-modal="true">
+    <div class="bm-title" style="font-size:19px">이미지가 준비됐어요</div>
+    <img id="imgPrev" class="img-prev" alt="저장할 이미지">
+    <button class="btn btn-primary" style="width:100%" onclick="shareImage()">사진에 저장 · 공유</button>
+    <div style="font-size:12px;color:var(--muted);margin:10px 0 12px">공유 창에서 "이미지 저장"을 고르세요. 안 뜨면 위 이미지를 길게 눌러 저장할 수 있어요.</div>
+    <button class="btn btn-ghost btn-sm" onclick="closeImageModal()">닫기</button>
   </div>
 </div>
 
@@ -2449,9 +2467,36 @@ function downloadCapture() {
   Promise.resolve(p).finally(() => saved.forEach(([el, t]) => { el.textContent = t; }));
 }
 function _captureCore() {
-  const target=document.getElementById('thumbnailCard')||document.body;
-  if(typeof html2canvas!=='function'){showStatus('캡처 기능을 불러오지 못했습니다.',false);return;}
-  return html2canvas(target,{scale:2,backgroundColor:null}).then(canvas=>{const link=document.createElement('a');link.download='bitcoin-saving-dashboard.png';link.href=canvas.toDataURL('image/png');link.click();showStatus('이미지 저장 완료');});
+  const target = document.getElementById('thumbnailCard') || document.body;
+  if (typeof html2canvas !== 'function') { showStatus('캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 앱을 다시 열어 주세요.', false); return; }
+  return html2canvas(target, { scale: 2, backgroundColor: null }).then(canvas => new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (!blob) { reject(new Error('blob')); return; }
+      const file = new File([blob], 'bitcoin-saving-dashboard.png', { type: 'image/png' });
+      const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+      if (mobile) { showImageModal(file, URL.createObjectURL(blob)); }
+      else { const a = document.createElement('a'); a.download = file.name; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); showStatus('이미지 저장 완료'); }
+      resolve();
+    }, 'image/png');
+  })).catch(err => { console.warn(err); showImageError(); });
+}
+let _imgFile = null, _imgUrl = null;
+function showImageModal(file, url) {
+  _imgFile = file; if (_imgUrl) URL.revokeObjectURL(_imgUrl); _imgUrl = url;
+  document.getElementById('imgPrev').src = url;
+  document.getElementById('imgModalBg').classList.add('open');
+}
+function showImageError() {
+  showStatus('이미지를 만들지 못했습니다. 앱을 새로고침한 뒤 다시 시도해 주세요.', false);
+  const t = document.getElementById('undoToast'); if (t) { document.getElementById('undoMsg').textContent = '이미지를 만들지 못했습니다. 새로고침 후 다시 시도해 주세요.'; t.classList.add('show'); setTimeout(hideUndoToast, 5000); }
+}
+function closeImageModal() { document.getElementById('imgModalBg').classList.remove('open'); }
+async function shareImage() {
+  if (!_imgFile) return;
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [_imgFile] })) { await navigator.share({ files: [_imgFile], title: '비트코인 저축 현황' }); closeImageModal(); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = _imgUrl; a.download = _imgFile.name; document.body.appendChild(a); a.click(); a.remove();
 }
 
 /* ===================== EXCEL EXPORT ===================== */
@@ -2748,7 +2793,7 @@ function renderInsights(c) {
   const days=Math.round((parseYmd(last.date)-parseYmd(c[0].date))/86400000), yrs=(days/365.25).toFixed(1);
   const cell=(l,v,s)=>`<div class="ins"><div class="ins-l">${l}</div><div class="ins-v">${v}</div><div class="ins-s">${s}</div></div>`;
   st.innerHTML=cell('최저 매수가',won(min.btcPrice),min.date)+cell('최고 매수가',won(max.btcPrice),max.date)+cell('최근 4주 평균',won(Math.round(avg4)),'매수가 기준')+cell('저축 기간',yrs+'년',`${c.length}회 · ${days}일`);
-  rl.innerHTML=c.slice(-10).reverse().map(r=>`<div class="recent-row"><span class="rn">${r.round}회</span><span>${r.date}</span><span class="rb">${won(r.btcPrice)}</span><strong>${btcNum?btcNum(r.quantity):r.quantity} BTC</strong></div>`).join('');
+  rl.innerHTML=c.slice(-10).reverse().map(r=>`<div class="recent-row"><span class="rn">${r.round}회</span><span class="rd">${r.date.slice(2)}</span><span class="rb">${won(r.btcPrice)}</span><strong>${btcNum?btcNum(r.quantity):r.quantity} BTC</strong></div>`).join('');
 }
 function renderYearSummary(computed) {
   const container = document.getElementById('yearSummaryList');

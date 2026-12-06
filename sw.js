@@ -1,5 +1,5 @@
 /* Bitcoin Saving PWA service worker — 앱 셸 오프라인 캐시 */
-const VERSION = 'btc-saving-v13';
+const VERSION = 'btc-saving-v14';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const CDN_HOSTS = ['cdn.jsdelivr.net'];
 
