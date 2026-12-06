@@ -2469,7 +2469,15 @@ function downloadCapture() {
 function _captureCore() {
   const target = document.getElementById('thumbnailCard') || document.body;
   if (typeof html2canvas !== 'function') { showStatus('캡처 기능을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 앱을 다시 열어 주세요.', false); return; }
-  return html2canvas(target, { scale: 2, backgroundColor: null }).then(canvas => new Promise((resolve, reject) => {
+  return html2canvas(target, { scale: 2, backgroundColor: null, windowWidth: 1280, onclone: doc => {
+    const el = doc.getElementById('thumbnailCard'); if (!el) return;
+    el.style.cssText += ';width:560px;height:560px;max-width:none;box-sizing:border-box;padding:32px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;margin:0;';
+    const k = el.querySelector('.thumb-kpis'); if (k) k.style.gridTemplateColumns = '1fr 1fr';
+    const inn = el.querySelector('.thumb-inner'); if (inn) inn.style.cssText += ';height:100%;align-content:space-between;';
+    const ti = el.querySelector('.thumb-title'); if (ti) ti.style.fontSize = '38px';
+    el.querySelectorAll('.thumb-kpi strong').forEach(e => { e.style.fontSize = '23px'; e.style.whiteSpace = 'nowrap'; });
+    el.querySelectorAll('.thumb-kpi').forEach(e => { e.style.padding = '22px 20px'; });
+  } }).then(canvas => new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
       if (!blob) { reject(new Error('blob')); return; }
       const file = new File([blob], 'bitcoin-saving-dashboard.png', { type: 'image/png' });
